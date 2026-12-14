@@ -7,16 +7,21 @@
   var menuButton = document.getElementById('menuButton');
 
   /* ---------- Nav turns solid once the hero is behind it ----------
-     It also slips away while you scroll down through the page and comes back as soon as
-     you scroll up, so the photographs get the whole screen. It never hides near the top,
-     while the menu is open, or while anything in it has focus. */
+     On phones it also slips away while you scroll down through the page and comes back as
+     soon as you scroll up, so the photographs get the whole screen. It never hides near the
+     top, while the menu is open, or while anything in it has focus. On wide screens it never
+     leaves at all (27 Nov 2026, from the design review: with it gone mid-page there was no
+     visible way to act), and a brass hairline along its foot fills as you read (site.css). */
   var lastY = window.scrollY;
+  var wide = window.matchMedia('(min-width: 961px)');
   function updateNav() {
     var y = window.scrollY;
     var film = document.querySelector('.hero--scrub.is-scrubbing');
     nav.classList.toggle('is-solid', document.body.classList.contains('page--solid') || y > (film ? film.offsetHeight - window.innerHeight : 40));
     var busy = nav.classList.contains('is-menu-open') || nav.contains(document.activeElement) || nav.querySelector('.menu__item--group.is-open');
-    if (y < window.innerHeight * 0.6 || busy || y < lastY - 6) nav.classList.remove('is-hidden');
+    /* it stays in view while the homepage film plays, so every frame of the film has the nav */
+    var inFilm = film && y < film.offsetHeight - window.innerHeight;
+    if (wide.matches || y < window.innerHeight * 0.6 || busy || inFilm || y < lastY - 6) nav.classList.remove('is-hidden');
     else if (y > lastY + 6) nav.classList.add('is-hidden');
     if (Math.abs(y - lastY) > 6) lastY = y;
     navAway();
@@ -30,6 +35,156 @@
     nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); navAway(); });
   }
 
+  /* ---------- Glide: weighted scrolling for mouse wheels (27 Nov 2026) ----------
+     A wheel step no longer jumps the page: the page glides to it and eases to rest over
+     about a second, as the award winners in the design review's set do (Floema's page keeps
+     easing about a second after the wheel stops). It is native scrolling underneath, so
+     pinned sections, links to a heading, the keyboard and the scrollbar all work as before;
+     anything that moves the page itself simply takes over. Mouse and trackpad only: never
+     on touch screens, for reduced motion, while the menu or a dialog is open, over anything
+     that scrolls by itself, or with ctrl held (zoom). GLIDE is the one switch. */
+  var GLIDE = true;
+  (function () {
+    var ok = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (!GLIDE || !ok.matches || !window.requestAnimationFrame) return;
+    var root = document.documentElement;
+    var TAU = 0.15;                     /* seconds: how long the glide takes to settle (to within 1px in about 1 s) */
+    var target = window.scrollY, current = target, set = target, raf = 0, last = 0;
+    root.classList.add('glide');
+    function limit() { return Math.max(0, root.scrollHeight - window.innerHeight); }
+    /* an element between the pointer and the page that can still scroll this way keeps the wheel */
+    function inner(el, dy) {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
+        var cs = getComputedStyle(el);
+        if (!/(auto|scroll)/.test(cs.overflowY)) continue;
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        if (/(contain|none)/.test(cs.overscrollBehaviorY)) return true;
+      }
+      return false;
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
+    function frame(t) {
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60;
+      last = t;
+      target = Math.min(target, limit());
+      current += (target - current) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(target - current) < 0.5) current = target;
+      set = current;
+      window.scrollTo({ top: current, behavior: 'instant' });
+      if (current === target) { raf = 0; last = 0; } else raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      if (document.body.style.overflow === 'hidden' || document.querySelector('dialog[open]')) return;
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (!dy || Math.abs(e.deltaX) > Math.abs(dy) || inner(e.target, dy)) return;
+      e.preventDefault();
+      if (!raf) { target = current = set = window.scrollY; }
+      target = Math.max(0, Math.min(limit(), target + dy));
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: false });
+    /* the keyboard, the scrollbar, a link or the browser moved the page: follow it */
+    window.addEventListener('scroll', function () {
+      if (Math.abs(window.scrollY - set) > 2) { stop(); target = current = set = window.scrollY; }
+    }, { passive: true });
+  })();
+
+  /* ---------- Preloader: the logo is built, then glides into the nav (27 Nov 2026) ----------
+     Only on the first page of a visit (the head script sets html.preload-on). Once the logo artwork has
+     arrived the frame is put up (site.css, about 1.6 s), and once the page has loaded too, the logo glides
+     from the middle of the screen to the nav logo's place while the ink fades to the page; then the nav
+     logo takes over and catches the light. A press, a key, the wheel or a touch skips it at once, and it
+     never holds the page for more than 3.6 s. */
+  (function () {
+    var root = document.documentElement, pre = document.querySelector('.preload');
+    if (!pre) return;
+    if (!root.classList.contains('preload-on')) { pre.remove(); return; }
+    var logo = pre.querySelector('.preload__logo'), art = pre.querySelector('image');
+    var navImg = document.querySelector('.nav__brand img');
+    var done = false, built = false, loaded = document.readyState === 'complete';
+    function finish(fast) {
+      if (done) return;
+      done = true;
+      var r = navImg && navImg.getBoundingClientRect(), s = logo.getBoundingClientRect();
+      /* the nav image has a 3 px margin round the same artwork (340x116, artwork 334x109) */
+      if (!fast && r && r.width && s.width) {
+        var w = r.width * 334 / 340, h = r.height * 109 / 116, x = r.left + r.width * 3 / 340, y = r.top + r.height * 3 / 116;
+        var k = w / s.width;
+        logo.style.transition = 'transform 720ms var(--ease-in-out)';
+        logo.style.transform = 'translate(' + (x - s.left).toFixed(1) + 'px,' + (y + h / 2 - s.height * k / 2 - s.top).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+      }
+      pre.classList.add('is-leaving');
+      setTimeout(function () { root.classList.remove('preload-on'); pre.remove(); }, fast ? 260 : 740);
+    }
+    function ready() { if (built && loaded) setTimeout(function () { finish(false); }, 150); }
+    var img = new Image();
+    /* the artwork is only asked for now, after the page's own fonts, styles and photos, so it never slows them */
+    img.onload = img.onerror = function () {
+      art.setAttribute('href', img.src);
+      pre.classList.add('is-building');
+      setTimeout(function () { built = true; ready(); }, 1650);
+    };
+    img.src = art.getAttribute('data-href');
+    if (!loaded) window.addEventListener('load', function () { loaded = true; ready(); }, { once: true });
+    setTimeout(function () { finish(false); }, 3600);
+    ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (t) {
+      window.addEventListener(t, function () { finish(true); }, { once: true, passive: true });
+    });
+  })();
+
+  /* ---------- Page to page: the ink curtain (11 Dec 2026) ----------
+     A plain press on a link to another page of the site lays the ink panel up over the screen (site.css),
+     then the browser goes on. The next page opens under the same panel (html.curtain-in, set by the head
+     script when the press was under 8 s ago) and it lifts away once the page has loaded, or after 0.5 s at
+     most. New-tab presses, other sites, phone and mail links, files, links within the page and reduced
+     motion all go straight through. Coming back with the back button never finds the panel still up. */
+  (function () {
+    var root = document.documentElement;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var lifted = false;
+    function lift() {
+      if (lifted || !root.classList.contains('curtain-in')) return;
+      lifted = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        root.classList.add('curtain-out');
+        setTimeout(function () { root.classList.remove('curtain-in', 'curtain-out'); }, 720);
+      }); });
+    }
+    if (root.classList.contains('curtain-in')) {
+      if (document.readyState === 'complete') lift(); else window.addEventListener('load', lift, { once: true });
+      setTimeout(lift, 500);
+    }
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      document.querySelectorAll('.curtain').forEach(function (c) { c.remove(); });
+      root.classList.remove('curtain-in', 'curtain-out');
+    });
+    /* /about and about.html are the same page */
+    function same(p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/'); }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+      if (same(u.pathname) === same(location.pathname) && u.search === location.search) return;
+      if (/\.(webp|jpe?g|png|gif|svg|pdf|mp4|xml|txt)$/i.test(u.pathname)) return;
+      e.preventDefault();
+      var c = document.createElement('div');
+      c.className = 'curtain';
+      c.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(c);
+      c.getBoundingClientRect();
+      c.classList.add('is-up');
+      try { sessionStorage.setItem('bb-curtain', String(Date.now())); } catch (err) {}
+      var went = false;
+      function go() { if (went) return; went = true; location.href = u.href; }
+      c.addEventListener('transitionend', go);
+      setTimeout(go, 520);
+    });
+  })();
+
   /* ---------- Mobile menu ---------- */
   function setMenu(open) {
     menu.classList.toggle('is-open', open);
@@ -40,6 +195,10 @@
   }
   if (menu && menuButton) {
     menuButton.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
+    /* a link to a place on the same page (the Buckinghamshire form) closes the menu so the page can scroll to it */
+    menu.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { if (menu.classList.contains('is-open')) setMenu(false); });
+    });
   }
 
   /* ---------- Trex dropdown ---------- */
@@ -89,7 +248,11 @@
      first screen waits, invisible over the frame's own colour, until it has fully loaded
      and decoded, then fades in. Photos already loaded (from the cache) show at once. */
   (function () {
-    function show(img) { img.classList.add('is-loaded'); }
+    /* once the fade has run the photo drops both classes, so its own opacity and transitions apply again */
+    function show(img) {
+      img.classList.add('is-loaded');
+      setTimeout(function () { img.classList.remove('is-fading', 'is-loaded'); }, 700);
+    }
     function ready(img) {
       if (img.decode) img.decode().then(function () { show(img); }, function () { show(img); });
       else show(img);
@@ -225,9 +388,18 @@
     if (!ctx) return;
     var stage = hero.querySelector('.hero__stage');
     var bar = hero.querySelector('.hero__progress');
-    var count = Number(hero.dataset.scrubCount) || 0;
     var narrow = window.matchMedia('(max-width: 767px)').matches;
+    /* phones may get a lighter set of their own (data-scrub-count-mobile and data-scrub-map-mobile; Buckinghamshire,
+       27 Nov 2026: 51 frames for the phone window, not 102, so the film keeps up with a thumb) */
+    var count = Number((narrow && hero.dataset.scrubCountMobile) || hero.dataset.scrubCount) || 0;
     var dir = narrow ? hero.dataset.scrubMobile : hero.dataset.scrub;
+    /* a film with a full-resolution set (data-scrub-hd) gives it to screens with the pixels to show it */
+    if (!narrow && hero.dataset.scrubHd && (window.devicePixelRatio || 1) * window.innerWidth > 2000) dir = hero.dataset.scrubHd;
+    /* the canvas is drawn at up to twice the CSS size; a full-resolution film goes to three (3x phones) */
+    var maxDpr = hero.dataset.scrubHd ? 3 : 2;
+    /* a film with enough frames shows the nearest one whole (data-scrub-blend="off"): blending two frames
+       of a fast camera move doubles every edge */
+    var noBlend = hero.dataset.scrubBlend === 'off';
     var ext = hero.dataset.scrubExt || 'webp';
     function points(s) {
       return (s || '').split(',').filter(Boolean).map(function (pair) { var x = pair.split(':'); return [+x[0], +x[1]]; });
@@ -240,7 +412,19 @@
       }
       return pts[pts.length - 1][1];
     }
-    var map = points(hero.dataset.scrubMap), zoomAt = points(hero.dataset.scrubZoom), veilAt = points(hero.dataset.scrubVeil);
+    var map = points((narrow && hero.dataset.scrubMapMobile) || hero.dataset.scrubMap), zoomAt = points(hero.dataset.scrubZoom), veilAt = points(hero.dataset.scrubVeil);
+    /* Buckinghamshire (27 Nov 2026): the water loop plays on over the push-in. data-loop-zoom and data-loop-fade
+       ("scroll:value" points) zoom and fade the playing video with the scroll. data-loop-origin is the point of the
+       picture it zooms about (frame fractions; -mobile for the phone crop): the point the frames under it were
+       pushed in about, so video and frames line up wherever one shows through the other. */
+    var loopZoom = points(hero.dataset.loopZoom), loopFade = points(hero.dataset.loopFade);
+    var loopOrigin = ((narrow && hero.dataset.loopOriginMobile) || hero.dataset.loopOrigin || '').split(' ').map(Number);
+    var cut = hero.dataset.scrubCut === undefined ? -1 : Number(hero.dataset.scrubCut);
+    /* while the loop plays at full strength (until its fade starts) it hides the frames under it: they are not
+       drawn, and they load after the frames that show */
+    var loopEl = hero.querySelector('.hero__loop');
+    var coverEnd = loopFade.length ? loopFade[0][0] : -1;
+    function covered() { return live && coverEnd > 0 && ps < coverEnd && hero.classList.contains('is-looping'); }
     var frames = new Array(count), loaded = 0, drawn = '', ps = 0, raf = 0, live = false, started = false;
     var beats = Array.prototype.slice.call(hero.querySelectorAll('[data-beat-in], [data-beat-out]'));
 
@@ -255,14 +439,25 @@
     function size() {
       /* a stage taller than the screen (small phones) scrolls up to its foot, then pins */
       stage.style.setProperty('--stage-top', Math.min(0, window.innerHeight - stage.offsetHeight) + 'px');
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       canvas.width = Math.round(stage.clientWidth * dpr);
       canvas.height = Math.round(stage.clientHeight * dpr);
       drawn = '';
+      setLoopOrigin();
+    }
+    /* that point of the frame as a point of the stage, which shows the frame cover-fitted */
+    function setLoopOrigin() {
+      if (loopOrigin.length !== 2 || isNaN(loopOrigin[0]) || !frames[0]) return;
+      var iw = frames[0].naturalWidth, ih = frames[0].naturalHeight, bw = stage.clientWidth, bh = stage.clientHeight;
+      if (!iw || !bw || !bh) return;
+      var c = Math.max(bw / iw, bh / ih);
+      var ox = 0.5 + (loopOrigin[0] - 0.5) * iw * c / bw, oy = 0.5 + (loopOrigin[1] - 0.5) * ih * c / bh;
+      hero.style.setProperty('--loop-origin', (ox * 100).toFixed(3) + '% ' + (oy * 100).toFixed(3) + '%');
     }
     function paint(img, alpha, zoom) {
       var cw = canvas.width, ch = canvas.height, iw = img.naturalWidth, ih = img.naturalHeight;
       var s = Math.max(cw / iw, ch / ih) * zoom, w = iw * s, hgt = ih * s;
+      ctx.imageSmoothingQuality = 'high';   /* the default ('low') softens frames as they are scaled */
       ctx.globalAlpha = alpha;
       ctx.drawImage(img, (cw - w) / 2, (ch - hgt) / 2, w, hgt);
       ctx.globalAlpha = 1;
@@ -272,6 +467,10 @@
       var key = f.toFixed(2) + '/' + zoom.toFixed(3);
       if (key === drawn) return;
       var lo = Math.floor(f), t = f - lo;
+      if (noBlend) { lo = Math.min(count - 1, Math.round(f)); t = 0; }
+      /* where the film changes shot (data-scrub-cut: the frame before the change), cut instead of
+         blending, so the close-up and the deck never show at once as a double exposure */
+      if (lo === cut) { if (t >= 0.5 && frames[lo + 1]) lo += 1; t = 0; }
       var base = nearest(lo);
       if (!base) return;
       paint(base, 1, zoom);
@@ -284,16 +483,22 @@
       var span = hero.offsetHeight - window.innerHeight;
       return span > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span)) : 0;
     }
-    function ramp(p, x, y) { return Math.min(1, Math.max(0, (p - x) / (y - x))); }
+    /* Each beat is before, on or past the film's position. The change itself plays over a fixed
+       time in site.css (.is-on / .is-past): its words rise out of clipped slots and later lift
+       away, so a line is never left half-faded where a visitor stops (27 Nov 2026; until then
+       the beats faded with the scroll). */
     function setBeats(p) {
       beats.forEach(function (el) {
         var i = el.dataset.beatIn, o = el.dataset.beatOut;
-        var v = (i === undefined ? 1 : ramp(p, i - 0.07, +i)) * (o === undefined ? 1 : 1 - ramp(p, +o, +o + 0.07));
-        el.style.opacity = v.toFixed(3);
-        el.style.transform = 'translateY(' + ((1 - v) * (i !== undefined && p < i ? 18 : -18)).toFixed(1) + 'px)';
+        var state = i !== undefined && p < i - 0.035 ? 'before' : o !== undefined && p >= +o + 0.035 ? 'past' : 'on';
+        if (el._state !== state) {
+          el._state = state;
+          el.classList.toggle('is-on', state === 'on');
+          el.classList.toggle('is-past', state === 'past');
+        }
         /* a beat that has faded out stays readable to screen readers; only its links leave
            the tab order and stop taking clicks */
-        var off = v < 0.05;
+        var off = state !== 'on';
         if (el._off !== off) {
           el._off = off;
           el.style.pointerEvents = off ? 'none' : '';
@@ -304,18 +509,46 @@
     function tick() {
       raf = 0;
       var p = progress();
-      ps += (p - ps) * 0.16;
+      ps += (p - ps) * (document.documentElement.classList.contains('glide') ? 0.34 : 0.16);
       if (Math.abs(p - ps) < 0.0004) ps = p;
-      draw(interp(map, ps, ps * (count - 1)), interp(zoomAt, ps, 1));
+      if (!covered()) draw(interp(map, ps, ps * (count - 1)), interp(zoomAt, ps, 1));
       hero.style.setProperty('--veil', interp(veilAt, ps, 1).toFixed(3));
+      if (loopZoom.length) hero.style.setProperty('--loop-zoom', interp(loopZoom, ps, 1).toFixed(4));
+      if (loopFade.length) hero.style.setProperty('--loop-o', interp(loopFade, ps, 1).toFixed(3));
       setBeats(ps);
       if (ps !== p) raf = requestAnimationFrame(tick);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    /* the film's lines (not the opening title, which is already on screen) are split into
+       words in clipped slots, numbered by line as laid out now */
+    function splitBeats() {
+      hero.querySelectorAll('.hero__beat--board, .hero__beat--deck, .hero__caption').forEach(function (el) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+          var frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var slot = document.createElement('span'); slot.className = 'm-slot';
+            var word = document.createElement('span'); word.className = 'm-word'; word.textContent = part;
+            slot.appendChild(word); frag.appendChild(slot);
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+        var top = null, line = -1;
+        el.querySelectorAll('.m-slot').forEach(function (sl) {
+          var t = Math.round(sl.getBoundingClientRect().top);
+          if (top === null || Math.abs(t - top) > 4) { line++; top = t; }
+          sl.style.setProperty('--line', line);
+        });
+      });
+    }
     /* the long pinned film starts once its first frame is here */
     function start() {
       if (started) return;
       started = true;
+      splitBeats();
       hero.classList.add('is-scrubbing');
       size();
       ps = progress();
@@ -341,6 +574,10 @@
       if (armed) return;
       armed = true;
       ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'].forEach(function (t) { window.removeEventListener(t, arm); });
+      if (loopEl && !loopEl.paused && coverEnd > 0) {
+        var hide = Math.floor(interp(map, coverEnd, 0)), rest = order.slice(next);
+        order = order.slice(0, next).concat(rest.filter(function (i) { return i >= hide; }), rest.filter(function (i) { return i < hide; }));
+      }
       pump();
     }
     ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'].forEach(function (t) { window.addEventListener(t, arm, { passive: true }); });
@@ -348,6 +585,8 @@
       if (document.readyState === 'complete') arm();
       else window.addEventListener('load', arm, { once: true });
     }
+    /* on a phone, a visitor who has watched the water loop for two seconds is staying too */
+    if (narrow && loopEl) loopEl.addEventListener('playing', function () { setTimeout(arm, 2000); }, { once: true });
     function pump() {
       var limit = armed ? order.length : OPENING;
       while (started && busy < 4 && next < limit) load(order[next++]);
@@ -376,10 +615,50 @@
     load(0); next = 1;
     window.addEventListener('resize', function () {
       if (!started) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       if (Math.abs(stage.clientWidth * dpr - canvas.width) < 2 && Math.abs(stage.clientHeight * dpr - canvas.height) < 80) return;
       size(); kick();
     });
+  })();
+
+  /* ---------- Buckinghamshire hero: the water runs (27 Nov 2026) ----------
+     A two-second seamless loop of the film's still opening (.hero__loop) plays over the first frame
+     at the top and, with a film that fades it (data-loop-fade), on through the push-in until the fade
+     has passed; the film sets its zoom and fade from the scroll. It comes back on the way up. A ring
+     pauses it (WCAG 2.2.2). It only starts once the page has loaded, never in a background tab.
+     Reduced motion or data saving: the still photo. */
+  (function () {
+    var hero = document.querySelector('.hero--scrub');
+    var loop = hero && hero.querySelector('.hero__loop');
+    if (!loop) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData) return;
+    var stopped = false, top = true, ready = false;
+    var ring = pauseControl(hero.querySelector('.hero__stage'), 'the water', function (p) { stopped = p; run(); });
+    ring.classList.add('is-away');
+    var fadeEnd = (hero.dataset.loopFade || '').split(',').filter(Boolean).reduce(function (m, pt) { return Math.max(m, +pt.split(':')[0]); }, 0);
+    /* in play: at the top, or (with a fade) while the film's position is before the end of the fade */
+    function atTop() {
+      if (!fadeEnd || !hero.classList.contains('is-scrubbing')) return hero.getBoundingClientRect().top > -8;
+      var span = hero.offsetHeight - window.innerHeight;
+      return span > 0 ? -hero.getBoundingClientRect().top / span < fadeEnd : true;
+    }
+    function play() { var r = loop.play(); if (r && r.catch) r.catch(function () {}); }
+    function run() {
+      top = atTop();
+      ring.classList.toggle('is-away', !(ready && top));
+      hero.classList.toggle('is-looping', ready && top);
+      if (ready && top && !stopped && !document.hidden) play(); else loop.pause();
+    }
+    loop.addEventListener('playing', function () { if (!ready) { ready = true; run(); } });
+    /* the browser picks the loop from its <source>s: AV1, then HEVC, then H.264, each at the screen's size */
+    function start() {
+      loop.load();
+      if (atTop() && !document.hidden) play();
+    }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    window.addEventListener('scroll', function () { if (atTop() !== top) run(); }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (ready) run(); else if (!document.hidden && loop.currentSrc && atTop()) play(); });
   })();
 
   /* ---------- Story facts: laid in once, as they come into view ----------
@@ -436,7 +715,7 @@
     function tick() {
       raf = 0;
       var p = progress();
-      ps += (p - ps) * 0.14;
+      ps += (p - ps) * (document.documentElement.classList.contains('glide') ? 0.3 : 0.14);
       if (Math.abs(p - ps) < 0.0005) ps = p;
       paint();
       if (ps !== p) raf = requestAnimationFrame(tick);
@@ -554,7 +833,9 @@
      one line move together and each line follows the one above. Reduced motion: as is. */
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.page-hero .hero__title').forEach(function (el) {
+    /* pages with no photo hero (Contact, See us in action and the rest) open the same way: their
+       first title rises as the page opens (27 Nov 2026) */
+    document.querySelectorAll('.page-hero .hero__title, .page--solid main .page-title:first-of-type').forEach(function (el) {
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
@@ -1063,6 +1344,33 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInk(lens.querySelector('.lens__tab[aria-selected="true"]')); });
   })();
 
+  /* ---------- Pause control (WCAG 2.2.2) ----------
+     Anything that moves on its own for more than five seconds gets a fine ring in its
+     bottom-right corner that stops it, and starts it again from where it stopped. Built
+     only where something really moves, so reduced motion and still phone films get none.
+     The name says what a press will do: "Pause the films", then "Play the films". */
+  function pauseControl(host, what, onToggle) {
+    var btn = document.createElement('button');
+    var paused = false;
+    btn.type = 'button';
+    btn.className = 'motion-toggle';
+    btn.innerHTML =
+      '<svg class="motion-toggle__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
+      '<svg class="motion-toggle__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+    function name() {
+      btn.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + what);
+      btn.classList.toggle('is-paused', paused);
+    }
+    btn.addEventListener('click', function () { paused = !paused; name(); onToggle(paused); });
+    name();
+    /* two film rooms on one page: the heading of each says which films a ring stops */
+    var named = host.closest('[aria-labelledby]');
+    if (named) btn.setAttribute('aria-describedby', named.getAttribute('aria-labelledby'));
+    /* first in its panel, so the keyboard and a screen reader reach the pause before what moves */
+    host.insertBefore(btn, host.firstChild);
+    return btn;
+  }
+
   /* ---------- Contact sheet drift (homepage work) ----------
      Each column scrolls by a few pixels a second, alternate columns opposite ways,
      wrapping at the height of one run so the loop is seamless. Constant speed, run as
@@ -1087,7 +1395,7 @@
       /* start the columns part-way so the sheet opens full */
       return { col: col, run: col.querySelector('.sheet__run'), h: 0, anim: null, y0: (i * 97) % 300, v: speeds[i % speeds.length] * (col.dataset.dir === 'down' ? -1 : 1) };
     });
-    var visible = false, held = false;
+    var visible = false, held = false, stopped = false;
     /* one loop per column, rebuilt only when a run's height changes (a narrower screen
        hides columns and resizes the photos); the loop keeps its place across a rebuild */
     function build() {
@@ -1110,7 +1418,7 @@
       run();
     }
     function run() {
-      var go = visible && !held && !document.hidden;
+      var go = visible && !held && !stopped && !document.hidden;
       state.forEach(function (s) {
         if (!s.anim) return;
         if (go && s.anim.playState !== 'running') s.anim.play();
@@ -1131,6 +1439,9 @@
     sheet.addEventListener('focusin', function (e) { if (keyboardFocus(e.target)) { held = true; run(); } });
     sheet.addEventListener('focusout', function (e) { if (!sheet.contains(e.relatedTarget) || !keyboardFocus(e.relatedTarget)) { held = false; run(); } });
     document.addEventListener('visibilitychange', run);
+    /* the ring stops the drift for good, on any screen, until it is pressed again */
+    var frame = sheet.closest('.sheet-frame');
+    if (frame) pauseControl(frame, 'the moving photos', function (p) { stopped = p; run(); });
   })();
 
   /* ---------- Info notes ((i) beside a label) ----------
@@ -1447,7 +1758,7 @@
     var hasIO = 'IntersectionObserver' in window;
     var auto = !quiet && hasIO && window.matchMedia('(min-width: 961px)').matches;
     var STEP = 9;
-    var at = 0, inView = false, chosen = false, resume = 0;
+    var at = 0, inView = false, chosen = false, resume = 0, held = false;
 
     function vid(i) { return films[i].querySelector('video'); }
     function load(v) { if (!v.src && v.dataset.src) v.src = v.dataset.src; }
@@ -1470,7 +1781,7 @@
       });
     }
     function silent() {
-      if (!auto || chosen || !inView || document.hidden) return;
+      if (!auto || chosen || held || !inView || document.hidden) return;
       var v = vid(at);
       load(v);
       v.muted = true; v.controls = false;
@@ -1535,6 +1846,18 @@
     }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { if (!chosen) stop(-1); } else silent();
+    });
+    /* the silent run stops on the frame it is showing and waits there; a film chosen with
+       sound has its own controls, so the ring hides while one plays */
+    if (auto) pauseControl(screen.querySelector('.screen__stage'), 'the films', function (p) {
+      held = p;
+      clearTimeout(resume);
+      if (chosen) return;
+      var v = vid(at);
+      if (p) { v.pause(); return; }
+      if (!inView || document.hidden) return;
+      load(v); v.muted = true;
+      var r = v.play(); if (r && r.catch) r.catch(function () {});
     });
   });
 
@@ -1723,6 +2046,54 @@
     });
 
   });
+
+  /* ---------- Phone action bar (Buckinghamshire, 27 Nov 2026; the homepage too since 11 Dec 2026) ----------
+     Once the visitor is past the first screen, Let's Chat and WhatsApp stay in reach at the foot of a
+     phone screen; the bar steps aside wherever the form, the close or the footer already offer them, and
+     while any of the hero is on screen, so it never covers the film. */
+  (function () {
+    var bar = document.querySelector('.actionbar');
+    if (!bar) return;
+    /* #process has its own Let's Chat (Buckinghamshire), so two never share a phone screen */
+    var stops = Array.prototype.slice.call(document.querySelectorAll('.hero, #process, #enquire, .close, .footer'));
+    var at = 0, ticking = false;
+    function update() {
+      ticking = false;
+      bar.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.7 && at === 0);
+    }
+    function kick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    if ('IntersectionObserver' in window) {
+      var seen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        at = seen.size; kick();
+      });
+      stops.forEach(function (el) { io.observe(el); });
+    }
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    update();
+  })();
+
+  /* ---------- The form on the page (Buckinghamshire, 27 Nov 2026) ----------
+     The form iframe is lazy, so it never competes with the hero. Once the page has loaded and the browser is
+     idle, or as soon as a link to the form is pressed, it is switched to eager and starts loading, so it is
+     ready when the visitor gets there. With data saving on it waits until the visitor comes near it. */
+  (function () {
+    var frame = document.querySelector('.enquire iframe[loading="lazy"]');
+    if (!frame) return;
+    var started = false;
+    function start() { if (!started) { started = true; frame.setAttribute('loading', 'eager'); } }
+    document.querySelectorAll('a[href="#enquire"]').forEach(function (a) { a.addEventListener('click', start); });
+    var conn = navigator.connection || {};
+    if (conn.saveData || /2g/.test(conn.effectiveType || '')) return;
+    function later() {
+      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 4000 });
+      else setTimeout(start, 2500);
+    }
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+  })();
 
   /* ---------- Reviews (one per .reviews__stage) ---------- */
   document.querySelectorAll(".reviews__stage").forEach(function (stage) {

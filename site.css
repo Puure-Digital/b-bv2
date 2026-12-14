@@ -1,13 +1,44 @@
-/* Cormorant Garamond, self-hosted (SIL OFL, see fonts/CormorantGaramond-OFL.txt) */
+/* Source Serif 4, self-hosted (SIL OFL, see fonts/SourceSerif4-OFL.txt). Google Fonts' own latin files, variable in
+   weight (200 to 900) and in optical size, which the browser sets from the font size, so small labels get sturdier
+   letters and the lead gets finer ones. It replaced Cormorant Garamond as the text face on 27 Nov 2026, the user's
+   choice after a side-by-side (docs/fonts-rethink/specimen.html); Cormorant's files stay in fonts/ for rollback. */
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("fonts/CormorantGaramond-VariableFont_wght.woff2") format("woff2");
-  font-weight: 300 700; font-style: normal; font-display: swap;
+  font-family: "Source Serif 4";
+  src: url("fonts/SourceSerif4-latin.woff2") format("woff2");
+  font-weight: 200 900; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("fonts/CormorantGaramond-Italic-VariableFont_wght.woff2") format("woff2");
-  font-weight: 300 700; font-style: italic; font-display: swap;
+  font-family: "Source Serif 4";
+  src: url("fonts/SourceSerif4-Italic-latin.woff2") format("woff2");
+  font-weight: 200 900; font-style: italic; font-display: swap;
+}
+/* Fraunces, self-hosted (SIL Open Font License). These are Google Fonts' own latin files and
+   rules, copied as Google serves them to Chrome, so headings look exactly as they did when the
+   font came from Google; served from here, it no longer holds up the first paint. Every
+   character the site uses is in this latin set. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url("fonts/Fraunces-latin.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url("fonts/Fraunces-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url("fonts/Fraunces-Italic-latin.woff2") format("woff2");
+  font-weight: 300; font-style: italic; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url("fonts/Fraunces-Italic-latin.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ============================================
@@ -35,7 +66,7 @@
 
   /* Type */
   --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-ui:      'Source Serif 4', Georgia, serif;
 
   --text-display: clamp(3rem, 1.5rem + 5.2vw, 6rem);
   --text-h1:      clamp(2.25rem, 1.4rem + 3vw, 4rem);
@@ -44,11 +75,13 @@
   --text-h4:      clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
   --text-hero:    clamp(2.6rem, 1.5rem + 3.8vw, 4.75rem);
   --text-quote:   clamp(1.6rem, 1rem + 2.3vw, 3rem);
-  --text-body-lg: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
-  --text-body:    1.1875rem;
-  --text-sm:      1.0625rem;
-  --text-xs:      0.9375rem;
-  --text-label:   0.875rem;
+  /* text sizes for Source Serif 4 (27 Nov 2026): its letters stand taller than Cormorant Garamond's, so each step is
+     about two pixels smaller for the same look (was 20-23, 19, 17, 15 and 14px) */
+  --text-body-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-body:    1.0625rem;
+  --text-sm:      0.9375rem;
+  --text-xs:      0.8125rem;
+  --text-label:   0.8125rem;
 
   /* Spacing, 4px base */
   --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
@@ -92,8 +125,8 @@ html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-accent-dark)
 
 body {
   font-family: var(--font-ui);
-  font-weight: 500;
-  font-variant-numeric: lining-nums; /* Cormorant defaults to old-style figures; dates and phone numbers read cleaner lining */
+  font-weight: 400;
+  font-variant-numeric: lining-nums; /* dates and phone numbers read cleaner in lining figures */
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-ink);
@@ -263,8 +296,9 @@ html.nav-away { --sticky-top: 0px; }
   background:
     linear-gradient(to top, rgb(20 18 16 / 0.92) 0%, rgb(20 18 16 / 0.55) 38%, rgb(20 18 16 / 0.1) 70%),
     linear-gradient(to right, rgb(20 18 16 / 0.7) 0%, rgb(20 18 16 / 0) 60%),
-    /* an even dark wash over the whole photo, so every hero sits at the same depth */
-    rgb(20 18 16 / 0.35);
+    /* an even dark wash over the whole photo, so every hero sits at the same depth; kept light
+       so the photograph still reads as daylight, the text relies on the shading from the left and foot */
+    rgb(20 18 16 / 0.18);
 }
 .hero__content { align-self: end; padding-top: calc(var(--nav-height) + var(--sp-16)); padding-bottom: var(--sp-12); }
 .hero__title {
@@ -956,6 +990,27 @@ html.vt-lens::view-transition-old(root), html.vt-lens::view-transition-new(root)
   .sheet { height: auto; -webkit-mask-image: none; mask-image: none; }
   .sheet__run[aria-hidden="true"] { display: none; }
 }
+/* The pause control (WCAG 2.2.2): a fine ring in the bottom-right corner of anything that
+   moves on its own for more than five seconds, the photo wall and the silent film run.
+   site.js adds it only where something really moves, and swaps pause for play. The wall's
+   ring sits in .sheet-frame, outside the sheet's fade mask. */
+.sheet-frame { position: relative; }
+.motion-toggle {
+  position: absolute; right: var(--sp-4); bottom: var(--sp-4); z-index: 3;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgb(240 237 232 / 0.55); border-radius: 50%;
+  background: rgb(20 18 16 / 0.6); color: var(--color-dark-text);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: border-color 400ms var(--ease-std), color 400ms var(--ease-std);
+}
+.motion-toggle svg { display: block; width: 14px; height: 14px; }
+.motion-toggle .motion-toggle__play { display: none; margin-left: 2px; }
+.motion-toggle.is-paused .motion-toggle__pause { display: none; }
+.motion-toggle.is-paused .motion-toggle__play { display: block; }
+@media (hover: hover) { .motion-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); } }
+.motion-toggle:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 3px; }
+.screen.is-playing .motion-toggle { visibility: hidden; }
 .section-head--light .link { justify-self: end; }
 .work__grid {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1170,6 +1225,9 @@ html.vt-lens::view-transition-old(root), html.vt-lens::view-transition-new(root)
   border-bottom: 1px solid rgb(184 149 106 / 0.6); padding-bottom: 2px;
 }
 @media (hover: hover) { .close__phone:hover { color: var(--color-dark-text); } }
+/* Homepage pointer to the Buckinghamshire page: the phone link's look, on a line of its own.
+   The double class outranks the touch-target rule below, which sets .close__phone to inline-flex. */
+.close__phone.close__area { display: flex; width: fit-content; margin-top: var(--sp-4); }
 
 
 .close :focus-visible { outline-color: var(--color-accent); }
@@ -1239,6 +1297,8 @@ html.vt-lens::view-transition-old(root), html.vt-lens::view-transition-new(root)
 .section { padding-block: var(--section-pad); }
 /* Two plain light sections in a row share one gap */
 .section:not(.section--linen):not(.section--dark) + .section:not(.section--linen):not(.section--dark) { padding-top: 0; }
+/* The same after the light reviews band (Buckinghamshire page, 3 Dec 2026: the gap under the quote looked like a missing section) */
+.reviews + .section:not(.section--linen):not(.section--dark) { padding-top: 0; }
 .section--linen {
   background: var(--color-surface-2);
   box-shadow: 0 0 0 100vmax var(--color-surface-2);
@@ -1586,6 +1646,21 @@ html:not(.js) .dusk__ai { display: none; }
 @media (hover: hover) { .related a:hover .related__media img { transform: scale(1.035); } }
 .related__title { margin-top: var(--sp-5); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 300; }
 .related__text { margin-top: var(--sp-1); font-size: var(--text-sm); color: var(--color-muted); }
+/* a row of photos with captions instead of linked cards (the build team's curved decks) */
+.related--photos { margin-top: var(--sp-16); }
+.related--photos .related__text { margin-top: var(--sp-4); }
+/* a photo credit under a row of photos, set like an editorial credit: a brass hairline and a small
+   spaced-caps label run in at the start of one quiet line, which wraps beneath them on a phone */
+.photo-credit { margin-top: var(--sp-12); font-size: var(--text-sm); color: var(--color-muted); }
+.photo-credit__label {
+  display: inline-block; margin-right: var(--sp-4);
+  font-size: var(--text-label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent-dark);
+}
+.photo-credit__label::before {
+  content: ''; display: inline-block; vertical-align: 0.32em;
+  width: var(--sp-8); height: 1px; margin-right: var(--sp-3); background: currentColor;
+}
+.section--linen .photo-credit__label { color: var(--color-accent-deep); }
 @media (hover: hover) { .related a:hover .related__title { color: var(--color-accent-dark); } }
 
 /* ---------- Colour picker on range pages ---------- */
@@ -1730,6 +1805,8 @@ html:not(.js) .dusk__ai { display: none; }
 .notice__list li { padding-block: var(--sp-4); border-bottom: 1px solid var(--color-border); color: var(--color-muted); }
 .notice__list a { color: var(--color-ink); text-decoration-color: var(--color-accent-dark); text-underline-offset: 3px; }
 .notice__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-10); margin-top: var(--sp-10); }
+/* a way to start straight after the steps (Buckinghamshire page, 27 Nov 2026) */
+.steps__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-10); margin-top: var(--sp-12); }
 
 /* ---------- Inner responsive ---------- */
 @media (max-width: 1080px) {
@@ -1914,6 +1991,10 @@ html:not(.js) .dusk__ai { display: none; }
 /* ---------- Small phones ---------- */
 /* long addresses break rather than push the page sideways */
 .contact__details a { overflow-wrap: anywhere; }
+/* phones: in Source Serif 4 the email address is 246px wide at 17px, so the label column narrows (the widest
+   label, "Based in", is 71px) to keep the address on one line; the narrowest phones also set it a size down */
+@media (max-width: 420px) { .contact__details div { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--sp-3); } }
+@media (max-width: 380px) { .contact__details a[href^="mailto:"] { font-size: var(--text-sm); } }
 @media (max-width: 600px) {
   .footer__grid > .footer__col:not(nav) { grid-column: 1 / -1; }
   .footer__grid > .footer__col:not(nav) p br { display: none; }
@@ -1957,8 +2038,9 @@ html:not(.js) .dusk__ai { display: none; }
   .work__cats .link { font-size: clamp(0.75rem, 3.3vw, 0.875rem); gap: var(--sp-1); white-space: nowrap; }
   .work__cats .link::after { width: 14px; }
 }
-/* on the narrowest phones the arrows go so the labels keep a readable size */
-@media (max-width: 380px) { .work__cats .link::after { display: none; } }
+/* on phones up to 430px the arrows go so the three labels fit one line at a readable size (11 Dec 2026: with
+   arrows the row ran 11-14px past the screen at 390, 393 and 414px, and the whole page slid sideways) */
+@media (max-width: 430px) { .work__cats .link::after { display: none; } }
 /* small swatches: the Standard tag becomes a band across the foot of the photo, with
    tighter tracking, so it always sits inside the 72px board */
 @media (max-width: 600px) {
@@ -2022,9 +2104,11 @@ html:not(.js) .dusk__ai { display: none; }
   background: var(--color-ink); color: var(--color-dark-text);
 }
 
-/* photos fade in whole once loaded (site.js marks them); never hidden without script */
-.js img.is-fading { opacity: 0; }
-.js img.is-fading.is-loaded { opacity: 1; transition: opacity 600ms var(--ease-std); }
+/* photos fade in whole once loaded (site.js marks them); never hidden without script. Once loaded, a photo fades
+   to its own opacity, never to a forced full one (11 Dec 2026: the screening-room glows meant for 17% showed at
+   full strength and washed out the film titles); site.js then drops both classes */
+.js img.is-fading:not(.is-loaded) { opacity: 0; }
+.js img.is-fading.is-loaded { transition: opacity 600ms var(--ease-std); }
 @media (prefers-reduced-motion: reduce) { .js img.is-fading.is-loaded { transition: none; } }
 /* frames hold a quiet tone while their photo arrives */
 .lens__tile, .shot__open, .sheet__shot, .related__media, .work__media, .optrow__plate { background-color: var(--color-surface-2); }
@@ -2076,7 +2160,7 @@ html:not(.js) .dusk__ai { display: none; }
 .enquiry--ghl { display: flex; flex-direction: column; padding: var(--sp-6) var(--sp-4); }
 .enquiry--ghl .enquiry__note { padding-inline: var(--sp-5); }
 /* hold about the height the form settles at (GHL then sets it exactly), so nothing below jumps */
-.enquiry__frame { display: block; width: 100%; height: 760px; border: 0; border-radius: var(--radius-sm); background: transparent; }
+.enquiry__frame { display: block; width: 100%; height: 760px; border: 0; border-radius: var(--radius-none); background: transparent; }
 /* GHL hides the form while its script sets it up, which would collapse the panel and
    pull everything below it up: the panel holds the height the form settles at */
 /* the form (with Postcode, 22 Oct 2026) settles at 856px wide, 909px in the narrower desktop
@@ -2164,20 +2248,33 @@ html:not(.js) .dusk__ai { display: none; }
 @keyframes photo-drift { from { translate: 0 -4%; } to { translate: 0 4%; } }
 @keyframes close-settle { from { scale: 1.14; } to { scale: 1; } }
 
-/* Page to page: the old page dims away and the new one settles in, the nav stays put */
+/* Page to page: the ink curtain (11 Dec 2026, the user's pick; it replaces the faint cross-document fade).
+   A press on a link to another page lays an ink panel up over the screen, a brass rule on its leading edge,
+   like a board going down; the next page opens under the same panel (the head script sets html.curtain-in
+   before anything is painted) and it lifts away off the top. It sits under the nav, so the nav never moves.
+   Script in site.js; never with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .nav { view-transition-name: site-nav; }
-  ::view-transition-group(site-nav) { animation-duration: 0s; }
-  ::view-transition-old(root) { animation: 280ms var(--ease-std) both page-out; }
-  ::view-transition-new(root) { animation: 760ms var(--ease-out-expo) both page-in; }
+  .curtain, html.curtain-in body::after {
+    content: ''; position: fixed; inset: 0; z-index: 99; pointer-events: none;
+    background: var(--color-ink);
+  }
+  .curtain {
+    border-top: 1px solid var(--color-accent);
+    transform: translateY(100%); transition: transform 460ms var(--ease-in-out);
+  }
+  .curtain.is-up { transform: none; }
+  html.curtain-in body::after { border-bottom: 1px solid var(--color-accent); }
+  html.curtain-out body::after { transform: translateY(-100%); transition: transform 680ms var(--ease-in-out); }
+  /* the phone action bar (above everything else) steps down while the panel goes up */
+  body:has(> .curtain.is-up) .actionbar {
+    transform: translateY(105%); visibility: hidden;
+    transition: transform 400ms var(--ease-in-out), visibility 0s linear 400ms;
+  }
 }
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
 
 /* ---------- Hero film (homepage) ----------
    Still by default: one screen showing the real photo. With script and motion allowed the
-   section grows to three and a half screens and its stage pins while the film plays. */
+   section grows to two and a half screens and its stage pins while the film plays. */
 .hero--scrub { display: block; min-height: 0; overflow: visible; }
 .hero__stage {
   position: relative; isolation: isolate; overflow: hidden;
@@ -2196,7 +2293,7 @@ html:not(.js) .dusk__ai { display: none; }
 }
 .hero__progress { display: none; }
 
-.hero--scrub.is-scrubbing { height: 350svh; }
+.hero--scrub.is-scrubbing { height: 250svh; }
 .hero--scrub.is-scrubbing .hero__stage { position: sticky; top: var(--stage-top, 0px); height: auto; min-height: 100svh; }
 .hero--scrub.is-live .hero__canvas { opacity: 1; }
 /* the even dark wash lifts as the real deck comes into view (set from the scroll position);
@@ -2204,7 +2301,7 @@ html:not(.js) .dusk__ai { display: none; }
 .hero--scrub.is-scrubbing .hero__media::after {
   background:
     /* the foot fades fully to ink, so the film runs on into the dark section below without a seam */
-    linear-gradient(to top, rgb(20 18 16) 0%, rgb(20 18 16 / 0.92) 7%, rgb(20 18 16 / 0.55) 38%, rgb(20 18 16 / 0.1) 70%),
+    linear-gradient(to top, rgb(20 18 16) 0%, rgb(20 18 16 / 0.85) 5%, rgb(20 18 16 / 0.45) 24%, rgb(20 18 16 / 0.08) 50%),
     linear-gradient(to right, rgb(20 18 16 / 0.7) 0%, rgb(20 18 16 / 0) 60%),
     rgb(20 18 16 / calc(0.35 * var(--veil, 1)));
 }
@@ -2224,8 +2321,25 @@ html:not(.js) .dusk__ai { display: none; }
 .hero__beat--deck em { color: var(--color-accent); }
 /* a soft shade behind the centred lines, so they hold over a busy garden */
 .hero__beat--board, .hero__beat--deck { text-shadow: 0 2px 28px rgb(20 18 16 / 0.55), 0 1px 3px rgb(20 18 16 / 0.35); }
-.hero__beat--end { grid-row: 1; align-self: end; padding-bottom: var(--sp-12); }
-.hero__caption { max-width: 46ch; font-size: var(--text-body-lg); color: rgb(240 237 232 / 0.86); }
+/* and a pool of shade under each line and under the closing words, so the brass italic holds over
+   pale cushions without darkening the whole film */
+.hero__beat--board::before, .hero__beat--deck::before, .hero__beat--end::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--color-ink) 52%, transparent), transparent);
+}
+.hero__beat--board::before, .hero__beat--deck::before { inset: -45% 0; }
+/* the opening words get the same pool, so on a phone, where they cross the pale board, the
+   brass italic and the lead keep their contrast now the wash over the film is lighter */
+.hero--scrub .hero__content { position: relative; }
+/* each pool's box is drawn to the pool's own edges, so the shade has faded to nothing wherever
+   the box ends and no straight line shows on a wide screen (the box used to cut the pool short) */
+.hero--scrub .hero__content::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; inset: 13.52% -2.08% -27.92% -51.68%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 55%, transparent), transparent);
+}
+.hero__beat--end { grid-row: 1; align-self: end; padding-bottom: var(--sp-12); position: relative; }
+.hero__beat--end::before { inset: -31.25% 8% -18.75% -52%; }
+.hero__caption { max-width: 46ch; font-size: var(--text-body-lg); color: rgb(240 237 232 / 0.86); text-shadow: 0 1px 12px color-mix(in srgb, var(--color-ink) 60%, transparent); }
 .hero__beat--end .hero__actions { margin-top: var(--sp-8); }
 .hero--scrub .hero__content, .hero__beat--end { grid-column: 1; grid-row: 1; }
 .hero--scrub [data-beat-in], .hero--scrub [data-beat-out] { will-change: opacity, transform; }
@@ -2315,6 +2429,13 @@ html:not(.js) .dusk__ai { display: none; }
 /* the joints between the photos are the page colour all the way up, even across the dark section */
 .story--spread .story__media--collage { gap: var(--sp-1); background: var(--color-surface); }
 .story--spread .collage__tile { position: relative; overflow: clip; min-width: 0; min-height: 0; background: var(--color-dark); }
+/* until the photos are laid in, the joints and tiles keep no colour of their own, so the dark
+   section above never shows an empty frame where the photos will go */
+@media (prefers-reduced-motion: no-preference) {
+  .js .story--spread .story__media--collage, .js .story--spread .collage__tile { transition: background-color 600ms var(--ease-std); }
+  .js .story--spread .story__media--collage.reveal-media:not(.is-in),
+  .js .story--spread .story__media--collage.reveal-media:not(.is-in) .collage__tile { background-color: transparent; }
+}
 .story--spread .collage__tile img {
   position: absolute; inset: -8% 0; width: 100%; height: 116%; max-height: none; aspect-ratio: auto;
   object-fit: cover; filter: saturate(0.9);
@@ -2705,7 +2826,7 @@ html:not(.js) .dusk__ai { display: none; }
   content: '\201C'; position: absolute; pointer-events: none;
   top: calc(var(--sp-10) - var(--qm) * 0.14); left: calc(var(--text-quote) * -0.28);
   font-family: var(--font-display); font-weight: 300; font-size: var(--qm); line-height: 1;
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
 }
 /* the review's own opening mark hangs in the margin, so the text keeps a clean edge */
 .review blockquote p { text-indent: -0.28em; }
@@ -2900,6 +3021,8 @@ html:not(.js) .dusk__ai { display: none; }
   }
   .lay-photos .shot.m-fade.is-shown .shot__open::before { clip-path: inset(0 0 0 100%); }
   .lay-photos .shot.m-fade .shot__open img { transform: scale(1.06); transition: transform 1700ms var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+  /* until the cover starts to wipe, the photo stays hidden, so no sliver of it shows at the cover's edge */
+  .lay-photos .shot.m-fade:not(.is-shown) .shot__open img { visibility: hidden; }
   .lay-photos .shot.m-fade.is-shown .shot__open img { transform: none; }
 }
 
@@ -2915,7 +3038,7 @@ html:not(.js) .dusk__ai { display: none; }
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4);
   width: 100%; min-height: 56px; padding: var(--sp-3) var(--sp-5);
   border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-  background: rgb(20 18 16 / 0.82); color: var(--color-dark-text);
+  background: rgb(20 18 16 / 0.92); color: var(--color-dark-text);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   text-align: left; cursor: pointer;
 }
@@ -3169,3 +3292,435 @@ html:not(.js) .dusk__ai { display: none; }
   .rl-fitted .filmstrip .shot img { max-width: 86vw; }
   .rl-fitted .carousel__controls { gap: var(--sp-4); }
 }
+
+/* ---------- Map hero (Buckinghamshire) ----------
+   In place of a photo, the area the team builds in at dusk, in the brand's own colours: a pool of
+   warm light over the ink, the county in a glowing brass line, the Thames as a thread of light and
+   six towns lit like windows coming on. It fills the hero as a photo would (the SVG is drawn with
+   "slice"), sits under the same shading, and sinks away on scroll like every hero. Every town is
+   named in "Where the team builds"; the map only sets the scene. Outlines and points are
+   OpenStreetMap data, credited in the corner. */
+.map-art { position: absolute; inset: 0; }
+.map-art__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-art__pool-in { stop-color: var(--color-accent); stop-opacity: 0.16; }
+.map-art__pool-out { stop-color: var(--color-accent); stop-opacity: 0; }
+.map-art__land { fill: var(--color-dark); fill-opacity: 0.7; }
+.map-art__county { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linejoin: round; stroke-opacity: 0.85; }
+.map-art__county-glow { fill: none; stroke: var(--color-accent); stroke-width: 6; stroke-opacity: 0.35; }
+.map-art__river { fill: none; stroke: url(#map-river-fade); stroke-width: 1.4; stroke-opacity: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.map-art__river-glow { fill: none; stroke: url(#map-river-fade); stroke-width: 5; stroke-opacity: 0.25; stroke-linecap: round; }
+/* the neighbouring counties and London, as faint lines, so the map runs on to every edge */
+.map-art__context { fill: none; stroke: var(--color-dark-muted); stroke-opacity: 0.3; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-art__region {
+  font-family: var(--font-ui); font-size: var(--text-label); letter-spacing: 0.32em; text-transform: uppercase;
+  fill: var(--color-dark-muted); fill-opacity: 0.7;
+}
+/* the Thames fades in from Henley, so it never starts in mid-air */
+.map-art__river-fade-in { stop-color: var(--color-accent-soft); stop-opacity: 0; }
+.map-art__river-fade-out { stop-color: var(--color-accent-soft); stop-opacity: 1; }
+.map-art__halo-in { stop-color: var(--color-accent-soft); stop-opacity: 0.55; }
+.map-art__halo-out { stop-color: var(--color-accent-soft); stop-opacity: 0; }
+.map-art__dot { fill: var(--color-dark-text); }
+.map-art__name {
+  font-family: var(--font-ui); font-size: var(--text-label); letter-spacing: 0.2em; text-transform: uppercase;
+  fill: var(--color-dark-text); fill-opacity: 0.8;
+  /* a dark edge round each name, so the county line never runs through the letters */
+  paint-order: stroke; stroke: var(--color-ink); stroke-width: 5px; stroke-linejoin: round; stroke-opacity: 0.9;
+}
+.map-art__vignette-in { stop-color: var(--color-ink); stop-opacity: 0; }
+.map-art__vignette-out { stop-color: var(--color-ink); stop-opacity: 0.9; }
+.map-art__credit {
+  position: absolute; right: var(--container-pad); bottom: var(--sp-3);
+  font-size: var(--text-label); color: var(--color-dark-muted); opacity: 0.7;
+}
+/* a credit at the foot of a photo hero (Buckinghamshire: the hero deck is Darren's own build) */
+.hero__credit {
+  position: absolute; right: var(--container-pad); bottom: var(--sp-4); z-index: 2;
+  font-size: var(--text-label); color: var(--color-dark-muted);
+}
+/* wide screens: the map runs to every edge, quieter under the words */
+.map-art { mask-image: linear-gradient(to right, color-mix(in srgb, var(--color-ink) 45%, transparent) 0%, var(--color-ink) 52%); }
+/* phones and portrait tablets: the lit part of the county is framed in a band under the nav, at a
+   size where its names read, and fades into the ink above the words, which sit lower to make room */
+@media (max-width: 760px), (max-aspect-ratio: 5/4) {
+  .page-hero--map { --band: min(64vw, 320px); --map-h: calc(var(--band) / 0.587); }
+  .page-hero--map .hero__content { padding-top: calc(var(--nav-height) + var(--band) + var(--sp-10)); }
+  .page-hero--map .hero__media--map::after { content: none; }
+  .map-art {
+    mask-image: linear-gradient(to bottom, var(--color-ink) calc(var(--nav-height) + var(--band) + var(--sp-6)), transparent calc(var(--nav-height) + var(--band) + var(--sp-20)));
+  }
+  .page-hero--map .map-art__svg {
+    inset: auto; top: calc(var(--nav-height) + var(--sp-4) - var(--map-h) * 0.228); left: 50%;
+    width: auto; height: var(--map-h); aspect-ratio: 16 / 9; translate: -71% 0;
+  }
+  .map-art__name { font-size: calc(var(--text-label) * 1.9); stroke-width: 8px; }
+  .map-art__region { display: none; }
+  .map-art__county { stroke-width: 3; }
+  .map-art__county-glow { stroke-width: 10; }
+  .map-art__river { stroke-width: 2.4; }
+  .map-art__halo { r: 44px; }
+  .map-art__dot { r: 6px; }
+  .map-art__credit { left: var(--container-pad); right: auto; }
+}
+/* the camera settles, the outline draws itself in, then the lights come on one by one (all within
+   five seconds, then still) */
+@media (prefers-reduced-motion: no-preference) {
+  .map-art__svg { animation: hero-settle 4600ms var(--ease-out-expo) both; }
+  .map-art__county { stroke-dasharray: 1; stroke-dashoffset: 1; animation: map-draw 2600ms var(--ease-in-out) 200ms forwards; }
+  .map-art__county-glow, .map-art__river, .map-art__river-glow { opacity: 0; animation: map-in 1400ms var(--ease-std) 1200ms forwards; }
+  .map-art__light { opacity: 0; animation: map-in 900ms var(--ease-std) forwards; animation-delay: calc(1900ms + var(--i) * 260ms); }
+}
+/* the closing call to action gets the same map in place of a photo, filling the whole section
+   behind the words; it draws itself in as you scroll to it */
+.close--map .close__media--map { inset: 0; }
+.close--map .map-art__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 960px) { .close--map .close__media--map { opacity: 0.6; } }
+.close--map { view-timeline: --close-map block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .map-art--close { animation: none; }
+    .map-art--close .map-art__county {
+      stroke-dasharray: 1; stroke-dashoffset: 1;
+      animation: map-draw linear both; animation-timeline: --close-map; animation-range: entry 10% cover 45%;
+    }
+    .map-art--close .map-art__county-glow, .map-art--close .map-art__river, .map-art--close .map-art__river-glow {
+      opacity: 0; animation: map-in linear both; animation-timeline: --close-map; animation-range: entry 40% cover 45%;
+    }
+    .map-art--close .map-art__light {
+      opacity: 0; animation: map-in linear both; animation-timeline: --close-map;
+      animation-range: cover calc(30% + var(--i) * 3%) cover calc(38% + var(--i) * 3%);
+    }
+  }
+}
+/* phones and portrait tablets: the closing map gets the hero's framing, a band of the lit county
+   above the heading with names that read, fading into the dark behind the words */
+@media (max-width: 760px), (max-aspect-ratio: 5/4) {
+  .close--map { --band: min(64vw, 320px); --map-h: calc(var(--band) / 0.587); --band-top: var(--sp-12); }
+  .close--map .close__body { padding-top: calc(var(--band-top) + var(--band) + var(--sp-10)); }
+  .close--map .close__media--map {
+    opacity: 1;
+    mask-image: linear-gradient(to bottom, var(--color-ink) calc(var(--band-top) + var(--band) + var(--sp-6)), transparent calc(var(--band-top) + var(--band) + var(--sp-20)));
+  }
+  .close--map .close__media--map::after { content: none; }
+  .close--map .map-art__svg {
+    inset: auto; top: calc(var(--band-top) - var(--map-h) * 0.228); left: 50%;
+    width: auto; height: var(--map-h); aspect-ratio: 16 / 9; translate: -71% 0;
+  }
+}
+@keyframes map-draw { to { stroke-dashoffset: 0; } }
+@keyframes map-in { to { opacity: 1; } }
+
+/* =====================================================
+   MOTION UPGRADE (27 Nov 2026): the site is laid, board by board
+   From the blind design review of 27 Nov (round 3: "Almost no motion" in the entrance and
+   mid-scroll frames) and the Awwwards Academy's motion rules: one system for the whole site,
+   an entrance on every page, text that never sits half-faded where a visitor stops. All of it
+   is skipped for reduced motion, and without script every page shows as it is.
+   ===================================================== */
+
+/* The homepage film's words: the opening slips away once the film starts, and each line after
+   it rises out of clipped slots when the film reaches it and lifts away when the film has
+   passed it (site.js sets .is-on / .is-past). The move plays over a fixed time, so a line is
+   never caught half-faded where a visitor stops scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero--scrub.is-scrubbing :is([data-beat-in], [data-beat-out]) {
+    transition: opacity 650ms var(--ease-std), translate 1000ms var(--ease-out-expo);
+  }
+  /* a line the film has not reached is unseen from the first paint, so it never flashes */
+  .js .hero--scrub [data-beat-in]:not(.is-on),
+  .js .hero--scrub.is-scrubbing [data-beat-out].is-past { opacity: 0; }
+  .js .hero--scrub.is-scrubbing .hero__content.is-past { translate: 0 -24px; }
+  .js .hero--scrub.is-scrubbing .is-past { transition-duration: 450ms, 700ms; }
+  .js .hero--scrub .hero__beat .m-word {
+    transition: transform 1100ms var(--ease-out-expo);
+    transition-delay: calc(120ms + var(--line, 0) * 110ms);
+  }
+  .js .hero--scrub .hero__beat.is-on .m-word { transform: none; }
+  .js .hero--scrub .hero__beat.is-past .m-word { transform: translateY(-108%); transition: transform 650ms var(--ease-in-out); }
+  .js .hero--scrub .hero__beat--end .hero__actions {
+    opacity: 0; translate: 0 14px;
+    transition: opacity 700ms var(--ease-std) 380ms, translate 1100ms var(--ease-out-expo) 380ms;
+  }
+  .js .hero--scrub .hero__beat--end.is-on .hero__actions { opacity: 1; translate: 0 0; }
+}
+
+/* Reading progress: a brass hairline along the foot of the solid nav fills as the page is read.
+   Pure CSS scroll-driven animation; browsers without it simply have no line. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav::after {
+      content: ''; position: absolute; inset: auto 0 0 0; height: 1px; pointer-events: none;
+      background: var(--color-accent); transform-origin: left center;
+      opacity: 0; transition: opacity 500ms var(--ease-std);
+      animation: read-progress linear both; animation-timeline: scroll(root);
+    }
+    .nav.is-solid::after { opacity: 0.85; }
+    .nav.is-menu-open::after { opacity: 0; }
+  }
+}
+@keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Related cards' photos drift slightly inside their frames as the page scrolls, like the
+   other photographs (same @supports test as the guide recommends: partial support is skipped) */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .related__media { overflow: clip; }
+    .related__media img {
+      scale: 1.1;
+      animation: photo-drift linear both;
+      animation-timeline: view(); animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* Buttons answer a press: a slight give, like a board taking weight */
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-size 600ms var(--ease-out-expo), color 300ms var(--ease-std), scale 180ms var(--ease-std); }
+  .button:active { scale: 0.97; }
+}
+
+/* No empty band after the film (design review, 27 Nov: "about 200px of plain black" before the
+   quote): the quote card starts closer under the film, and as the film leaves, its picture
+   sinks back and dims a little, so the card seems to slide up over it. */
+.hero--scrub + .belief--manifesto { padding-top: var(--sp-16); }
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero--scrub { view-timeline: --film block; }
+    .js .hero--scrub.is-scrubbing .hero__media {
+      animation: film-sink linear both;
+      animation-timeline: --film; animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes film-sink { to { translate: 0 28%; opacity: 0.55; } }
+
+/* The phone ticker's one line is held from the first paint, so the hero keeps its height when
+   site.js turns the credentials into the ticker (27 Nov 2026: that change moved the hero copy
+   down 49px just after the page appeared, a layout shift). Same box as .credentials--ticker. */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .hero__foot .credentials:not(.credentials--ticker) {
+    contain: inline-size; min-width: 0;
+    display: block; overflow: hidden; white-space: nowrap;
+    padding-bottom: var(--sp-1);
+    font-size: var(--text-xs); letter-spacing: 0.1em;
+  }
+  .js .hero__foot .credentials:not(.credentials--ticker) > * {
+    display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; margin-right: var(--sp-6);
+  }
+}
+
+/* Pages with no photo hero open the same way as the others: the title rises line by line out of
+   its slots (site.js), then the words under it follow. Until it is split the title waits unseen,
+   with the same three-second fallback as the page heroes. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .page--solid main .page-title:not(.m-lines) { opacity: 0; animation: title-wait 1ms linear 3s forwards; }
+  .js .page--solid main .page-title ~ :is(.page-lead, .reel__sub, .contact__actions) { animation: rise 1200ms var(--ease-out-expo) 480ms both; }
+  .js .page--solid main .page-title ~ .contact__actions { animation-delay: 600ms; }
+}
+
+/* The nav now stays on wide screens, so anything a link jumps to (a heading, the colours, the
+   comparison) comes to rest below it, not under it */
+@media (min-width: 961px) {
+  :where([id]) { scroll-margin-top: calc(var(--nav-height) + var(--sp-8)); }
+}
+
+/* The proof line under the hero reads at a glance (design review, 21 and 27 Nov: "small spaced
+   capitals... low contrast"): the same light text as the phone ticker, not the muted grey */
+.hero__foot .credentials { color: color-mix(in srgb, var(--color-dark-text) 86%, transparent); }
+
+/* The brass button answers the pointer at once (motion study, 27 Nov: its hover was barely
+   visible, a paler brass over 600ms, while both award winners answer within about 150ms). The
+   fill still sweeps left to right like a board being laid, but now it deepens, as first
+   intended: the brass plate becomes ink with brass lettering and a brass inset line. */
+@media (hover: hover) {
+  .button--brass {
+    background-image: linear-gradient(var(--color-ink), var(--color-ink));
+    transition: background-size 420ms var(--ease-out-expo), color 200ms var(--ease-std), scale 180ms var(--ease-std);
+  }
+  .button--brass:hover { color: var(--color-accent); --inset: var(--color-accent); }
+  .button--brass::before { transition: border-color 200ms var(--ease-std); }
+}
+
+/* ---------- Buckinghamshire hero film (27 Nov 2026) ----------
+   The homepage film system (.hero--scrub) on the Buckinghamshire page: a Kling 4.0 film made from two of
+   Darren's real photos of one Trex Signature deck (the water feature, then the wicker chair). Since 27 Nov 2026
+   (fourth build) it keeps only footage that shows the deck as it is: the water's seamless loop (.hero__loop) runs
+   from the first screen through a slow push-in, then dissolves into the take's real last 2.4 s on the chair,
+   held as 102 frames under it that the scroll plays while the stage pins. A ring pauses the water (WCAG 2.2.2).
+   Reduced motion or no script: the real photo, still. Type sizes as the other page heroes. */
+.hero__loop { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__loop {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; pointer-events: none;
+    transition: opacity 600ms var(--ease-std);
+  }
+  .js .hero.is-looping .hero__loop { opacity: var(--loop-o, 1); }
+  /* the Buckinghamshire loop plays on over the push-in: site.js sets its zoom, fade and the point it zooms about
+     (the point the frames under it were pushed in about) from the scroll; while the film runs, the fade keeps up */
+  .js .hero--bucks .hero__loop { transform: scale(var(--loop-zoom, 1)); transform-origin: var(--loop-origin, 50% 50%); will-change: transform, opacity; }
+  .js .hero--bucks.is-scrubbing .hero__loop { transition: opacity 160ms linear; }
+}
+.hero--bucks .hero__title { font-size: var(--text-hero); max-width: 18ch; }
+/* A small line above a section heading, in the review attribution's style (Buckinghamshire team section,
+   3 Dec 2026, now the hero's h1): it keeps the user's full heading line as the heading's text while the large type stays short. */
+.heading__kicker {
+  display: block; margin-bottom: var(--sp-4);
+  font-family: var(--font-ui); font-size: var(--text-label); font-weight: 600; font-style: normal;
+  letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+.hero--bucks .hero__content { padding-bottom: var(--sp-16); }
+.hero--bucks .crumbs { color: var(--color-dark-text); text-shadow: 0 1px 2px rgb(20 18 16 / 0.7); }
+/* the hero heading's small line (3 Dec 2026): light brass on the film, with a tight shadow and a soft dark halo so the
+   small capitals still read where they cross the bright water on phones */
+.hero .heading__kicker { margin-bottom: var(--sp-5); color: var(--color-accent-soft); text-shadow: 0 1px 2px rgb(20 18 16 / 0.85), 0 0 14px rgb(20 18 16 / 0.6); }
+/* the pause ring sits in the corner, so the photo credit moves in beside it */
+.hero--bucks .motion-toggle { transition: opacity 400ms var(--ease-std), visibility 0s linear 400ms, border-color 400ms var(--ease-std), color 400ms var(--ease-std); }
+.hero--bucks .motion-toggle.is-away { opacity: 0; visibility: hidden; }
+.hero--bucks .hero__credit { right: calc(var(--sp-4) + 44px + var(--sp-4)); bottom: calc(var(--sp-4) + 13px); }
+/* phones (11 Dec 2026): the bright water crosses the heading and the lead (the brass name measured about 1.1:1 over
+   it), so a shade sits behind the text block only. It fades away with the text when the film takes over, so the
+   film keeps its own shading */
+@media (max-width: 767px) {
+  .hero--bucks .hero__content { position: relative; }
+  .hero--bucks .hero__content::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    top: calc(-1 * var(--sp-16)); bottom: 0; left: calc(50% - 50vw); width: 100vw;
+    /* clear again over the foot, where the photo credit sits */
+    background: linear-gradient(to bottom, rgb(20 18 16 / 0) 0, rgb(20 18 16 / 0.7) calc(var(--sp-16) + var(--sp-24)), rgb(20 18 16 / 0.7) calc(100% - var(--sp-16) - var(--sp-8)), rgb(20 18 16 / 0) calc(100% - var(--sp-8)));
+  }
+}
+/* the camera move gets two screens of scrolling (the homepage film has one and a half), so 72 frames
+   pass slowly and evenly */
+.hero--bucks.is-scrubbing { height: 300svh; }
+
+/* contrast fixes found by Lighthouse on the Buckinghamshire page (27 Nov 2026): brass text on the
+   ranges' linen ground takes the deeper brass, as on every linen section, and the map credit is
+   no longer dimmed (dark-muted on ink is 6.9:1 only at full strength) */
+.ranges .photo-credit__label { color: var(--color-accent-deep); }
+.map-art__credit { opacity: 1; }
+
+/* ---------- Preloader: the logo is built (27 Nov 2026) ----------
+   On the first page of a visit only (the head script sets html.preload-on once per session, never for
+   reduced motion), the logo is put up like a timber frame on the ink: the three posts rise, the beams are
+   laid across, the four braces are fitted, then the name is drawn out beside it in 1.6 s (masks over the real
+   logo artwork, so its geometry and texture are untouched). Then it glides into the nav, where the nav
+   logo takes over, and the ink fades to the page (site.js). A press, a key, the wheel or a touch skips it;
+   it never holds the page longer than 3.6 s, and if the script never runs it lifts at 4 s on its own. */
+.preload { display: none; }
+html.js.preload-on .preload {
+  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--color-ink);
+  transition: background-color 700ms var(--ease-in-out);
+  animation: preload-fallback 1ms linear 4s forwards;
+}
+html.js.preload-on .preload.is-leaving { background-color: transparent; pointer-events: none; }
+.preload__logo { width: min(560px, 74vw); height: auto; overflow: visible; transform-origin: 0 0; }
+.preload__post, .preload__beam, .preload__word { fill: #fff; transform-box: fill-box; }
+.preload__post { transform-origin: 50% 100%; transform: scaleY(0); }
+.preload__beam, .preload__word { transform-origin: 0 50%; transform: scaleX(0); }
+.preload__brace { fill: none; stroke: #fff; stroke-width: 120; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.preload.is-building .preload__post { animation: preload-rise 520ms var(--ease-out-expo) forwards; }
+.preload.is-building .preload__post:nth-of-type(2) { animation-delay: 70ms; }
+.preload.is-building .preload__post:nth-of-type(3) { animation-delay: 140ms; }
+.preload.is-building .preload__beam { animation: preload-lay 540ms var(--ease-in-out) forwards; }
+.preload.is-building .preload__beam:nth-of-type(4) { animation-delay: 270ms; }
+.preload.is-building .preload__beam:nth-of-type(5) { animation-delay: 360ms; }
+.preload.is-building .preload__beam:nth-of-type(6) { animation-delay: 450ms; }
+.preload.is-building .preload__brace { animation: preload-draw 520ms var(--ease-in-out) forwards; }
+.preload.is-building .preload__brace:nth-of-type(1) { animation-delay: 600ms; }
+.preload.is-building .preload__brace:nth-of-type(2) { animation-delay: 660ms; }
+.preload.is-building .preload__brace:nth-of-type(3) { animation-delay: 720ms; }
+.preload.is-building .preload__brace:nth-of-type(4) { animation-delay: 780ms; }
+.preload.is-building .preload__word { animation: preload-lay 700ms var(--ease-in-out) 920ms forwards; }
+@keyframes preload-rise { to { transform: scaleY(1); } }
+@keyframes preload-lay { to { transform: scaleX(1); } }
+@keyframes preload-draw { to { stroke-dashoffset: 0; } }
+@keyframes preload-fallback { to { visibility: hidden; } }
+/* while the logo is on the ink, the nav's own logo waits for it */
+html.js.preload-on .nav__brand img { opacity: 0; }
+.nav__brand img { transition: opacity 200ms var(--ease-std); }
+@media print { .preload { display: none !important; } }
+
+/* ---------- The nav logo catches the light (27 Nov 2026) ----------
+   A single brass glint runs across the logo just after each page opens (after the preloader lands, on the
+   first page), and again whenever it is hovered or focused: light on brass, the site's own motif. The
+   glint is masked to the logo's own artwork. Reduced motion: none. */
+.nav__brand { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .nav__brand::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    /* brass, not white: the lettering is near white already, so the light shows as brass passing over it */
+    background: linear-gradient(105deg, transparent 38%, rgb(212 172 112 / 0.95) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%; background-position: 118% 0;
+    -webkit-mask: url(images/opt/logo-wordmark-light-340.webp) 0 0 / 100% 100% no-repeat;
+            mask: url(images/opt/logo-wordmark-light-340.webp) 0 0 / 100% 100% no-repeat;
+    animation: nav-glint 1300ms var(--ease-in-out) 450ms both;
+  }
+  @media (hover: hover) { .js .nav__brand:hover::after { animation: nav-glint-again 1100ms var(--ease-in-out) both; } }
+  .js .nav__brand:focus-visible::after { animation: nav-glint-again 1100ms var(--ease-in-out) both; }
+  html.js.preload-on .nav__brand::after { animation: none; }
+}
+@keyframes nav-glint { from { background-position: 118% 0; } to { background-position: -18% 0; } }
+@keyframes nav-glint-again { from { background-position: 118% 0; } to { background-position: -18% 0; } }
+
+/* ---------- Buckinghamshire: proof, the form on the page, a bar on phones (27 Nov 2026) ----------
+   Three of the real reviews sit under the hero, with a line saying where they come from: they are Google
+   reviews of Darren's own work in Norfolk and Suffolk, and only ones that don't name him. The enquiry form
+   (the contact page's GoHighLevel form) sits on the page before the close, and the page's Let's Chat calls
+   lead to it. On phones a bar keeps Let's Chat and WhatsApp in reach once the hero is behind, and steps
+   aside wherever the form, the close or the footer already offer them. */
+.reviews__source { margin-top: var(--sp-4); max-width: 34ch; font-size: var(--text-sm); color: var(--color-muted); }
+.enquire { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-md); align-items: start; }
+.enquire .section-head { display: block; margin: 0; position: sticky; top: calc(var(--sticky-top) + var(--sp-10)); }
+.enquire .section-head__text { margin-top: var(--sp-6); }
+.enquire .enquiry { background: var(--color-surface); }
+/* GHL's script parks each form iframe off the page (absolute, left: -9999px) until the form inside reports that
+   it has loaded. This page's iframe is lazy, so parked there it never came near the screen, never loaded and
+   never showed. Here it stays in its own place, still hidden by GHL, so it loads as the visitor comes near it
+   (site.js also starts it once the page has loaded). GHL's reveal ends in the same place anyway. */
+.enquire .enquiry__frame { position: relative !important; left: auto !important; }
+/* The GHL form opens with its own "Or leave your details", so the column beside it offers WhatsApp and the
+   phone first, as the contact page does. */
+.enquire .contact__actions { margin-top: var(--sp-8); }
+.enquire__phone {
+  font-size: var(--text-sm); color: var(--color-muted); text-decoration: none;
+  border-bottom: 1px solid var(--color-accent-dark); padding-bottom: 2px;
+  transition: color 250ms var(--ease-std);
+}
+@media (hover: hover) { .enquire__phone:hover { color: var(--color-ink); } }
+/* a 44px tap area from an invisible pad, so the underline stays under the words */
+@media (pointer: coarse) {
+  .enquire__phone { position: relative; }
+  .enquire__phone::after { content: ''; position: absolute; inset: -12px -4px; }
+}
+@media (max-width: 960px) {
+  .enquire { grid-template-columns: minmax(0, 1fr); }
+  .enquire .section-head { position: static; }
+}
+.actionbar { display: none; }
+@media (max-width: 760px) {
+  .actionbar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3);
+    position: fixed; inset: auto 0 0 0; z-index: 900;
+    padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--color-ink) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 -1px 0 var(--color-border-dark);
+    transform: translateY(105%); visibility: hidden;
+    transition: transform 500ms var(--ease-out-expo), visibility 0s linear 500ms;
+  }
+  .actionbar.is-shown { transform: none; visibility: visible; transition: transform 500ms var(--ease-out-expo), visibility 0s; }
+  .nav.is-menu-open ~ .actionbar { transform: translateY(105%); visibility: hidden; }
+  .actionbar .button { min-height: 48px; padding-inline: var(--sp-4); }
+  .actionbar__wa {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    border: 1px solid rgb(240 237 232 / 0.45); color: var(--color-dark-text); text-decoration: none;
+    font-family: var(--font-ui); font-size: var(--text-label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: border-color 300ms var(--ease-std), color 300ms var(--ease-std);
+  }
+  .actionbar__wa:active { border-color: var(--color-accent); color: var(--color-accent); }
+}
+@media (prefers-reduced-motion: reduce) { .actionbar, .actionbar.is-shown { transition: none; } }

@@ -6,6 +6,12 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.beamsandbraces\.co\.uk$ [NC]
 RewriteRule ^(.*)$ https://beamsandbraces.co.uk/$1 [R=301,L]
 
+# Notes, client documents and the SEO sheet were uploaded with the site in October 2026.
+# They are not part of the site, so their addresses show the 404 page (added 21 Nov 2026).
+RewriteRule ^(reference|seo)(/|$) - [R=404,L]
+RewriteRule \.md$ - [NC,R=404,L]
+RewriteRule ^skills-lock\.json$ - [R=404,L]
+
 # Old site (pre-October 2026) addresses, each sent to its nearest new page so
 # existing Google rankings and links carry over. Works with or without the trailing slash.
 RewriteRule ^composite-decking-norwich/?$ /trex [R=301,L]

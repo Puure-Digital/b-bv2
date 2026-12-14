@@ -55,19 +55,40 @@
   ]
 }</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet" />
 
     <link rel="preload" as="image" href="videos/hero/frames/frame_0001.avif" type="image/avif" media="(prefers-reduced-motion: no-preference) and (min-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="videos/hero/frames-mobile/frame_0001.avif" type="image/avif" media="(prefers-reduced-motion: no-preference) and (max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="image" href="images/opt/carmel-03395-1280.webp" imagesrcset="images/opt/carmel-03395-640.webp 640w, images/opt/carmel-03395-1280.webp 1280w, images/opt/carmel-03395-2048.webp 2048w" imagesizes="100vw" media="(prefers-reduced-motion: reduce)" fetchpriority="high" />
-  <link rel="preload" href="fonts/CormorantGaramond-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="site.css?v=214" />
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Fraunces-Italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="site.css?v=249" />
+  <link rel="expect" href="#hero-heading" blocking="render">
+  <script>(function(d){d.classList.add('js');try{var l=localStorage,ss=sessionStorage,n=Date.now(),r=document.referrer,s=r&&new URL(r).host===location.host,m=matchMedia('(prefers-reduced-motion: reduce)').matches,c=+ss.getItem('bb-curtain')||0;ss.removeItem('bb-curtain');if(!m&&n-c<8e3)d.classList.add('curtain-in');if(!s&&n-(+l.getItem('bb-preload')||0)>18e5&&!m)d.classList.add('preload-on');l.setItem('bb-preload',n)}catch(e){}})(document.documentElement);</script>
+  <!-- Metricool visit statistics: no cookies, nothing stored on the visitor's device -->
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"516ecf4be1820453a154d6f84f204071"})});</script>
 </head>
 <body>
-
+  <div class="preload" aria-hidden="true">
+    <svg class="preload__logo" viewBox="0 0 1950 632" focusable="false">
+      <defs>
+        <mask id="preload-build" maskUnits="userSpaceOnUse" x="0" y="0" width="1950" height="632">
+          <rect class="preload__post" x="18" y="52" width="84" height="522"/>
+          <rect class="preload__post" x="301" y="52" width="78" height="522"/>
+          <rect class="preload__post" x="578" y="52" width="84" height="522"/>
+          <rect class="preload__beam" x="0" y="574" width="680" height="58"/>
+          <rect class="preload__beam" x="0" y="0" width="680" height="56"/>
+          <rect class="preload__beam" x="90" y="284" width="500" height="66"/>
+          <path class="preload__brace" d="M215 48 Q385 170 215 292" pathLength="1"/>
+          <path class="preload__brace" d="M465 48 Q295 170 465 292" pathLength="1"/>
+          <path class="preload__brace" d="M215 340 Q385 462 215 584" pathLength="1"/>
+          <path class="preload__brace" d="M465 340 Q295 462 465 584" pathLength="1"/>
+          <rect class="preload__word" x="740" y="0" width="1210" height="632"/>
+        </mask>
+      </defs>
+      <image data-href="images/opt/logo-lockup-1120.webp" width="1950" height="632" mask="url(#preload-build)"/>
+    </svg>
+  </div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="nav" id="nav">
@@ -116,7 +137,7 @@
   <main id="main-content">
 
     <!-- Hero -->
-    <section class="hero hero--scrub" aria-labelledby="hero-heading" data-scrub="videos/hero/frames" data-scrub-mobile="videos/hero/frames-mobile" data-scrub-count="26" data-scrub-ext="avif" data-scrub-map="0:0,0.3:2,0.44:3,1:25" data-scrub-zoom="0:1.16,0.3:1" data-scrub-veil="0:1,0.5:1,0.62:0.55,1:0.3">
+    <section class="hero hero--scrub" aria-labelledby="hero-heading" data-scrub="videos/hero/frames" data-scrub-mobile="videos/hero/frames-mobile" data-scrub-count="26" data-scrub-ext="avif" data-scrub-map="0:0,0.3:2,0.44:3,1:25" data-scrub-cut="2" data-scrub-zoom="0:1.1,0.3:1" data-scrub-veil="0:0.45,0.13:0.45,0.18:0.95,0.4:0.95,0.46:0.65,0.5:0.65,0.55:1.2,0.84:1.2,0.92:0.3,1:0.3">
       <div class="hero__stage">
         <div class="hero__media">
           <picture>
@@ -135,7 +156,7 @@
           </div>
         </div>
         <p class="hero__beat hero__beat--board wrap" data-beat-in="0.22" data-beat-out="0.34">Trex builds the board.</p>
-        <p class="hero__beat hero__beat--deck wrap" data-beat-in="0.58" data-beat-out="0.8">I build the deck <em>that lasts.</em></p>
+        <p class="hero__beat hero__beat--deck wrap" data-beat-in="0.58" data-beat-out="0.8">I build the deck that <em>lasts.</em></p>
         <div class="hero__beat hero__beat--end wrap" data-beat-in="0.97">
           <p class="hero__caption">Transcend Lineage in Carmel.</p>
           <div class="hero__actions">
@@ -143,7 +164,7 @@
             <a class="link link--light" href="trex-transcend.html#carmel-heading">See the Carmel build</a>
           </div>
         </div>
-        <div class="hero__foot wrap">
+        <div class="hero__foot wrap" data-beat-out="0.07">
           <p class="credentials">
             <span>TrexPRO Platinum since 2016</span>
             <span>Trex Pro Advisory Council, 2024</span>
@@ -200,7 +221,7 @@
           <p class="years__caption"><span class="years__caption-text">The wood yard</span></p>
         </figure>
         <div class="years__copy">
-          <h2 class="heading" id="years-heading">Since <em>1987.</em></h2>
+          <h2 class="heading" id="years-heading">Since 1987.</h2>
           <p class="years__lead">From the family wood yard to Trex's own advisory council.</p>
           <div class="chronicle chronicle--home">
           <div class="chronicle__aside" aria-hidden="true">
@@ -277,7 +298,7 @@
           </div>
         </div>
         <div class="outcome__panel">
-          <h2 class="heading heading--light" id="outcome-heading">The last deck you'll ever need to <em>build.</em></h2>
+          <h2 class="heading heading--light" id="outcome-heading">The last deck you'll ever need to build.</h2>
           <p>Real wood asks something of you every year: sanding, staining, replacing boards that have started to split. Trex asks nothing. It's what I fit on every job, from a quiet corner of a garden to some of the largest curved decks built anywhere in the UK.</p>
           <p class="outcome__detail">Underneath every deck: UC4 pressure-treated joists and Trex Protect joist tape, with plastic subframes on a concrete raft for ground-level decks. Boards are single-face embossed with a grooved edge, so the fixings stay hidden.</p>
         </div>
@@ -321,7 +342,7 @@
       <div class="colours">
         <div class="colours__preview">
           <div class="colours__plate">
-            <img src="images/opt/jasper-333.webp" alt="Trex Transcend board in Jasper" width="333" height="333">
+            <img src="images/opt/jasper-333.webp" alt="Trex Transcend board in Jasper" width="333" height="333" loading="lazy" decoding="async">
           </div>
           <p class="colours__name" aria-live="polite">Jasper</p>
           <p class="colours__range">Transcend Lineage</p>
@@ -373,7 +394,7 @@
       </div>
       <div class="lens" role="group" aria-labelledby="lens-heading">
         <div class="lens__head">
-          <h3 class="lens__title" id="lens-heading">On real <em>builds.</em></h3>
+          <h3 class="lens__title" id="lens-heading">On real builds.</h3>
           <div class="lens__tabs" role="tablist" aria-label="Trex ranges">
             <button class="lens__tab" type="button" role="tab" id="lens-tab-signature" aria-controls="lens-signature" aria-selected="true">Signature</button>
             <button class="lens__tab" type="button" role="tab" id="lens-tab-transcend" aria-controls="lens-transcend" aria-selected="false" tabindex="-1">Transcend</button>
@@ -435,116 +456,118 @@
           </div>
           <a class="link link--light" href="work.html">See all the work</a>
         </div>
-        <div class="sheet" role="group" aria-label="Real job photos, select any to see it larger">
-          <div class="sheet__col" data-dir="up">
-            <ul class="sheet__run">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02963-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02963-400.webp" alt="Looking over a hot tub across the deck to the lawn, with a dog crossing the grass" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03019-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03019-400.webp" alt="Bar stools at a fire-table bar on the deck, flames lit" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-steps-400.webp" alt="Curved steps built into a Trex deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-11-960.webp" data-w="960" data-h="1440"><img src="images/opt/wa-11-400.webp" alt="A long table on a grey Trex Transcend deck running out towards the lawn" width="400" height="600" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-06-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-06-400.webp" alt="Three people at lunch on a grey Trex Transcend deck under a covered roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gallery-gym-1-1200.webp" data-w="1200" data-h="900"><img src="images/opt/gallery-gym-1-400.webp" alt="A garden room with glazed doors open onto a sunny deck" width="400" height="300" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03395-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03395-400.webp" alt="A curved Trex Transcend Lineage deck in Carmel across the lawn, with curved steps and black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/enhance-rocky-harbor-2048.webp?v=2" data-w="2048" data-h="1536"><img src="images/opt/enhance-rocky-harbor-400.webp?v=2" alt="A Trex Enhance deck in Rocky Harbor with black railing, lodges beyond" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-            <ul class="sheet__run" aria-hidden="true">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02963-2048.webp" data-w="2048" data-h="1153" data-dup="0" tabindex="-1"><img src="images/opt/dsc02963-400.webp" alt="Looking over a hot tub across the deck to the lawn, with a dog crossing the grass" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03019-2048.webp" data-w="2048" data-h="1152" data-dup="5" tabindex="-1"><img src="images/opt/dsc03019-400.webp" alt="Bar stools at a fire-table bar on the deck, flames lit" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-1200.webp" data-w="1200" data-h="1600" data-dup="10" tabindex="-1"><img src="images/opt/curved-trex-deck-steps-400.webp" alt="Curved steps built into a Trex deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-11-960.webp" data-w="960" data-h="1440" data-dup="15" tabindex="-1"><img src="images/opt/wa-11-400.webp" alt="A long table on a grey Trex Transcend deck running out towards the lawn" width="400" height="600" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-06-1440.webp" data-w="1440" data-h="960" data-dup="20" tabindex="-1"><img src="images/opt/wa-06-400.webp" alt="Three people at lunch on a grey Trex Transcend deck under a covered roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gallery-gym-1-1200.webp" data-w="1200" data-h="900" data-dup="25" tabindex="-1"><img src="images/opt/gallery-gym-1-400.webp" alt="A garden room with glazed doors open onto a sunny deck" width="400" height="300" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03395-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03395-400.webp" alt="A curved Trex Transcend Lineage deck in Carmel across the lawn, with curved steps and black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/enhance-rocky-harbor-2048.webp?v=2" data-w="2048" data-h="1536" data-dup="enhance-rocky-harbor" tabindex="-1"><img src="images/opt/enhance-rocky-harbor-400.webp?v=2" alt="A Trex Enhance deck in Rocky Harbor with black railing, lodges beyond" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-          </div>
-          <div class="sheet__col" data-dir="down">
-            <ul class="sheet__run">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-04-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-04-400.webp" alt="A covered dining area on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-02-960.webp" data-w="960" data-h="1440"><img src="images/opt/wa-02-400.webp" alt="A long dining table and benches on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="600" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-16-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-16-400.webp" alt="A covered lounge on a grey Trex Transcend deck, sofas and a low table under the roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-26-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-26-400.webp" alt="Cushions on benches at a long table on a grey Trex Transcend deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01830-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc01830-400.webp" alt="Darren walking across a building site with tools in hand" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03016-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03016-400.webp" alt="A bottle and two glasses beside the flames of a fire table" width="400" height="225" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03397-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03397-400.webp" alt="Curved steps on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/island-mist-1-2048.webp" data-w="2048" data-h="1536"><img src="images/opt/island-mist-1-400.webp" alt="A Trex Transcend deck in Island Mist at sunset, with steps down to a hot tub and lights set into the steps" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-            <ul class="sheet__run" aria-hidden="true">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-04-1440.webp" data-w="1440" data-h="960" data-dup="1" tabindex="-1"><img src="images/opt/wa-04-400.webp" alt="A covered dining area on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-02-960.webp" data-w="960" data-h="1440" data-dup="6" tabindex="-1"><img src="images/opt/wa-02-400.webp" alt="A long dining table and benches on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="600" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-16-1440.webp" data-w="1440" data-h="960" data-dup="11" tabindex="-1"><img src="images/opt/wa-16-400.webp" alt="A covered lounge on a grey Trex Transcend deck, sofas and a low table under the roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-26-1440.webp" data-w="1440" data-h="960" data-dup="16" tabindex="-1"><img src="images/opt/wa-26-400.webp" alt="Cushions on benches at a long table on a grey Trex Transcend deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01830-2048.webp" data-w="2048" data-h="1152" data-dup="21" tabindex="-1"><img src="images/opt/dsc01830-400.webp" alt="Darren walking across a building site with tools in hand" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03016-2048.webp" data-w="2048" data-h="1152" data-dup="26" tabindex="-1"><img src="images/opt/dsc03016-400.webp" alt="A bottle and two glasses beside the flames of a fire table" width="400" height="225" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03397-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03397-400.webp" alt="Curved steps on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/island-mist-1-2048.webp" data-w="2048" data-h="1536" data-dup="island-mist-1" tabindex="-1"><img src="images/opt/island-mist-1-400.webp" alt="A Trex Transcend deck in Island Mist at sunset, with steps down to a hot tub and lights set into the steps" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-          </div>
-          <div class="sheet__col" data-dir="up">
-            <ul class="sheet__run">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-overview-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-overview-400.webp" alt="A curved Trex deck with a curved fascia board and black railing" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gym-gallery-3-1200.webp" data-w="1200" data-h="900"><img src="images/opt/gym-gallery-3-400.webp" alt="A raised deck with black railings looking out over a river" width="400" height="300" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01861-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc01861-400.webp" alt="Darren marking a cut with a pencil" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03014-2048.webp" data-w="2048" data-h="1365"><img src="images/opt/dsc03014-400.webp" alt="A table with a bottle and glasses, looking down a stepped deck to the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02989-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc02989-400.webp" alt="Deck steps and a raised planter, with tree shadows across the boards" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-wide-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-steps-wide-400.webp" alt="A wide view of curved Trex deck steps" width="400" height="533" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03401-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03401-400.webp" alt="Lounge chairs and lanterns on a Trex Transcend Lineage deck in Carmel, flowers in front" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-9-2048.webp" data-w="2048" data-h="1536"><img src="images/opt/railing-9-400.webp" alt="Black-framed glass railing on a deck, looking out over a lake" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-            <ul class="sheet__run" aria-hidden="true">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-overview-1200.webp" data-w="1200" data-h="1600" data-dup="2" tabindex="-1"><img src="images/opt/curved-trex-deck-overview-400.webp" alt="A curved Trex deck with a curved fascia board and black railing" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gym-gallery-3-1200.webp" data-w="1200" data-h="900" data-dup="7" tabindex="-1"><img src="images/opt/gym-gallery-3-400.webp" alt="A raised deck with black railings looking out over a river" width="400" height="300" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01861-2048.webp" data-w="2048" data-h="1152" data-dup="12" tabindex="-1"><img src="images/opt/dsc01861-400.webp" alt="Darren marking a cut with a pencil" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03014-2048.webp" data-w="2048" data-h="1365" data-dup="17" tabindex="-1"><img src="images/opt/dsc03014-400.webp" alt="A table with a bottle and glasses, looking down a stepped deck to the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02989-2048.webp" data-w="2048" data-h="1152" data-dup="22" tabindex="-1"><img src="images/opt/dsc02989-400.webp" alt="Deck steps and a raised planter, with tree shadows across the boards" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-wide-1200.webp" data-w="1200" data-h="1600" data-dup="27" tabindex="-1"><img src="images/opt/curved-trex-deck-steps-wide-400.webp" alt="A wide view of curved Trex deck steps" width="400" height="533" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03401-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03401-400.webp" alt="Lounge chairs and lanterns on a Trex Transcend Lineage deck in Carmel, flowers in front" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-9-2048.webp" data-w="2048" data-h="1536" data-dup="railing-9" tabindex="-1"><img src="images/opt/railing-9-400.webp" alt="Black-framed glass railing on a deck, looking out over a lake" width="400" height="300" loading="lazy" decoding="async"></button></li>
-            </ul>
-          </div>
-          <div class="sheet__col" data-dir="down">
-            <ul class="sheet__run">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-03-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-03-400.webp" alt="A built-in water feature spilling into a pool beside a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-28-1600.webp" data-w="1600" data-h="1200"><img src="images/opt/wa-28-400.webp" alt="A raised Trex Signature terrace with black railing and garden chairs" width="400" height="300" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-18-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/wa-18-400.webp" alt="A lounge chair on a round rug on a warm brown Trex Signature deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-12-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-12-400.webp" alt="A side table on a warm brown Trex Signature deck by a black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-21-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-21-400.webp" alt="A lounge chair and footstool on a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-19-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-19-400.webp" alt="Lunch laid out on a long table on a grey Trex Transcend deck beside the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03405-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03405-400.webp" alt="The curved edge of a raised Trex Transcend Lineage deck in Carmel, with stone and planting below" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-5-1152.webp" data-w="1536" data-h="2048"><img src="images/opt/railing-5-400.webp" alt="Black railing along a brown deck beside the water, a pergola behind" width="400" height="533" loading="lazy" decoding="async"></button></li>
-            </ul>
-            <ul class="sheet__run" aria-hidden="true">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-03-1440.webp" data-w="1440" data-h="960" data-dup="3" tabindex="-1"><img src="images/opt/wa-03-400.webp" alt="A built-in water feature spilling into a pool beside a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-28-1600.webp" data-w="1600" data-h="1200" data-dup="8" tabindex="-1"><img src="images/opt/wa-28-400.webp" alt="A raised Trex Signature terrace with black railing and garden chairs" width="400" height="300" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-18-1200.webp" data-w="1200" data-h="1600" data-dup="13" tabindex="-1"><img src="images/opt/wa-18-400.webp" alt="A lounge chair on a round rug on a warm brown Trex Signature deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-12-1440.webp" data-w="1440" data-h="960" data-dup="18" tabindex="-1"><img src="images/opt/wa-12-400.webp" alt="A side table on a warm brown Trex Signature deck by a black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-21-1440.webp" data-w="1440" data-h="960" data-dup="23" tabindex="-1"><img src="images/opt/wa-21-400.webp" alt="A lounge chair and footstool on a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-19-1440.webp" data-w="1440" data-h="960" data-dup="28" tabindex="-1"><img src="images/opt/wa-19-400.webp" alt="Lunch laid out on a long table on a grey Trex Transcend deck beside the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03405-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03405-400.webp" alt="The curved edge of a raised Trex Transcend Lineage deck in Carmel, with stone and planting below" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-5-1152.webp" data-w="1536" data-h="2048" data-dup="railing-5" tabindex="-1"><img src="images/opt/railing-5-400.webp" alt="Black railing along a brown deck beside the water, a pergola behind" width="400" height="533" loading="lazy" decoding="async"></button></li>
-            </ul>
-          </div>
-          <div class="sheet__col" data-dir="up">
-            <ul class="sheet__run">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01897-1152.webp" data-w="1153" data-h="2048"><img src="images/opt/dsc01897-400.webp" alt="Darren in a Trex cap cutting a board on a mitre saw" width="400" height="710" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02970-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02970-400.webp" alt="A garden room with its doors open, the deck running up to it beside a raised planter" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02938-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02938-400.webp" alt="A fire table glowing in the evening outside a lit garden room" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-corner-detail-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-corner-detail-400.webp" alt="Close-up of the corner of a curved composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-01-1600.webp" data-w="1600" data-h="900"><img src="images/opt/wa-01-400.webp" alt="An aerial view of a house and its grey Trex Transcend deck" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03022-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03022-400.webp" alt="The corner of a hot tub over grey deck boards in strong sun" width="400" height="225" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03381-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03381-400.webp" alt="Seating round a fire bowl on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-decking-1-1152.webp" data-w="1536" data-h="2048"><img src="images/opt/curved-decking-1-400.webp" alt="Black railing following the curved edge of a composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-            </ul>
-            <ul class="sheet__run" aria-hidden="true">
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01897-1152.webp" data-w="1153" data-h="2048" data-dup="4" tabindex="-1"><img src="images/opt/dsc01897-400.webp" alt="Darren in a Trex cap cutting a board on a mitre saw" width="400" height="710" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02970-2048.webp" data-w="2048" data-h="1153" data-dup="9" tabindex="-1"><img src="images/opt/dsc02970-400.webp" alt="A garden room with its doors open, the deck running up to it beside a raised planter" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02938-2048.webp" data-w="2048" data-h="1153" data-dup="14" tabindex="-1"><img src="images/opt/dsc02938-400.webp" alt="A fire table glowing in the evening outside a lit garden room" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-corner-detail-1200.webp" data-w="1200" data-h="1600" data-dup="19" tabindex="-1"><img src="images/opt/curved-trex-deck-corner-detail-400.webp" alt="Close-up of the corner of a curved composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-01-1600.webp" data-w="1600" data-h="900" data-dup="24" tabindex="-1"><img src="images/opt/wa-01-400.webp" alt="An aerial view of a house and its grey Trex Transcend deck" width="400" height="225" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03022-2048.webp" data-w="2048" data-h="1152" data-dup="29" tabindex="-1"><img src="images/opt/dsc03022-400.webp" alt="The corner of a hot tub over grey deck boards in strong sun" width="400" height="225" loading="lazy" decoding="async"></button></li>
-                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03381-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03381-400.webp" alt="Seating round a fire bowl on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
-              <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-decking-1-1152.webp" data-w="1536" data-h="2048" data-dup="curved-decking-1" tabindex="-1"><img src="images/opt/curved-decking-1-400.webp" alt="Black railing following the curved edge of a composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
-            </ul>
+        <div class="sheet-frame">
+          <div class="sheet" role="group" aria-label="Real job photos, select any to see it larger">
+            <div class="sheet__col" data-dir="up">
+              <ul class="sheet__run">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02963-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02963-400.webp" alt="Looking over a hot tub across the deck to the lawn, with a dog crossing the grass" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03019-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03019-400.webp" alt="Bar stools at a fire-table bar on the deck, flames lit" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-steps-400.webp" alt="Curved steps built into a Trex deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-11-960.webp" data-w="960" data-h="1440"><img src="images/opt/wa-11-400.webp" alt="A long table on a grey Trex Transcend deck running out towards the lawn" width="400" height="600" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-06-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-06-400.webp" alt="Three people at lunch on a grey Trex Transcend deck under a covered roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gallery-gym-1-1200.webp" data-w="1200" data-h="900"><img src="images/opt/gallery-gym-1-400.webp" alt="A garden room with glazed doors open onto a sunny deck" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03395-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03395-400.webp" alt="A curved Trex Transcend Lineage deck in Carmel across the lawn, with curved steps and black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/enhance-rocky-harbor-2048.webp?v=2" data-w="2048" data-h="1536"><img src="images/opt/enhance-rocky-harbor-400.webp?v=2" alt="A Trex Enhance deck in Rocky Harbor with black railing, lodges beyond" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+              <ul class="sheet__run" aria-hidden="true">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02963-2048.webp" data-w="2048" data-h="1153" data-dup="0" tabindex="-1"><img src="images/opt/dsc02963-400.webp" alt="Looking over a hot tub across the deck to the lawn, with a dog crossing the grass" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03019-2048.webp" data-w="2048" data-h="1152" data-dup="5" tabindex="-1"><img src="images/opt/dsc03019-400.webp" alt="Bar stools at a fire-table bar on the deck, flames lit" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-1200.webp" data-w="1200" data-h="1600" data-dup="10" tabindex="-1"><img src="images/opt/curved-trex-deck-steps-400.webp" alt="Curved steps built into a Trex deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-11-960.webp" data-w="960" data-h="1440" data-dup="15" tabindex="-1"><img src="images/opt/wa-11-400.webp" alt="A long table on a grey Trex Transcend deck running out towards the lawn" width="400" height="600" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-06-1440.webp" data-w="1440" data-h="960" data-dup="20" tabindex="-1"><img src="images/opt/wa-06-400.webp" alt="Three people at lunch on a grey Trex Transcend deck under a covered roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gallery-gym-1-1200.webp" data-w="1200" data-h="900" data-dup="25" tabindex="-1"><img src="images/opt/gallery-gym-1-400.webp" alt="A garden room with glazed doors open onto a sunny deck" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03395-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03395-400.webp" alt="A curved Trex Transcend Lineage deck in Carmel across the lawn, with curved steps and black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/enhance-rocky-harbor-2048.webp?v=2" data-w="2048" data-h="1536" data-dup="enhance-rocky-harbor" tabindex="-1"><img src="images/opt/enhance-rocky-harbor-400.webp?v=2" alt="A Trex Enhance deck in Rocky Harbor with black railing, lodges beyond" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
+            <div class="sheet__col" data-dir="down">
+              <ul class="sheet__run">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-04-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-04-400.webp" alt="A covered dining area on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-02-960.webp" data-w="960" data-h="1440"><img src="images/opt/wa-02-400.webp" alt="A long dining table and benches on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="600" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-16-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-16-400.webp" alt="A covered lounge on a grey Trex Transcend deck, sofas and a low table under the roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-26-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-26-400.webp" alt="Cushions on benches at a long table on a grey Trex Transcend deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01830-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc01830-400.webp" alt="Darren walking across a building site with tools in hand" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03016-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03016-400.webp" alt="A bottle and two glasses beside the flames of a fire table" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03397-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03397-400.webp" alt="Curved steps on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/island-mist-1-2048.webp" data-w="2048" data-h="1536"><img src="images/opt/island-mist-1-400.webp" alt="A Trex Transcend deck in Island Mist at sunset, with steps down to a hot tub and lights set into the steps" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+              <ul class="sheet__run" aria-hidden="true">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-04-1440.webp" data-w="1440" data-h="960" data-dup="1" tabindex="-1"><img src="images/opt/wa-04-400.webp" alt="A covered dining area on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-02-960.webp" data-w="960" data-h="1440" data-dup="6" tabindex="-1"><img src="images/opt/wa-02-400.webp" alt="A long dining table and benches on a grey Trex Transcend deck, outdoor kitchen behind" width="400" height="600" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-16-1440.webp" data-w="1440" data-h="960" data-dup="11" tabindex="-1"><img src="images/opt/wa-16-400.webp" alt="A covered lounge on a grey Trex Transcend deck, sofas and a low table under the roof" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-26-1440.webp" data-w="1440" data-h="960" data-dup="16" tabindex="-1"><img src="images/opt/wa-26-400.webp" alt="Cushions on benches at a long table on a grey Trex Transcend deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01830-2048.webp" data-w="2048" data-h="1152" data-dup="21" tabindex="-1"><img src="images/opt/dsc01830-400.webp" alt="Darren walking across a building site with tools in hand" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03016-2048.webp" data-w="2048" data-h="1152" data-dup="26" tabindex="-1"><img src="images/opt/dsc03016-400.webp" alt="A bottle and two glasses beside the flames of a fire table" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03397-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03397-400.webp" alt="Curved steps on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/island-mist-1-2048.webp" data-w="2048" data-h="1536" data-dup="island-mist-1" tabindex="-1"><img src="images/opt/island-mist-1-400.webp" alt="A Trex Transcend deck in Island Mist at sunset, with steps down to a hot tub and lights set into the steps" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
+            <div class="sheet__col" data-dir="up">
+              <ul class="sheet__run">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-overview-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-overview-400.webp" alt="A curved Trex deck with a curved fascia board and black railing" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gym-gallery-3-1200.webp" data-w="1200" data-h="900"><img src="images/opt/gym-gallery-3-400.webp" alt="A raised deck with black railings looking out over a river" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01861-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc01861-400.webp" alt="Darren marking a cut with a pencil" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03014-2048.webp" data-w="2048" data-h="1365"><img src="images/opt/dsc03014-400.webp" alt="A table with a bottle and glasses, looking down a stepped deck to the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02989-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc02989-400.webp" alt="Deck steps and a raised planter, with tree shadows across the boards" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-wide-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-steps-wide-400.webp" alt="A wide view of curved Trex deck steps" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03401-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03401-400.webp" alt="Lounge chairs and lanterns on a Trex Transcend Lineage deck in Carmel, flowers in front" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-9-2048.webp" data-w="2048" data-h="1536"><img src="images/opt/railing-9-400.webp" alt="Black-framed glass railing on a deck, looking out over a lake" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+              <ul class="sheet__run" aria-hidden="true">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-overview-1200.webp" data-w="1200" data-h="1600" data-dup="2" tabindex="-1"><img src="images/opt/curved-trex-deck-overview-400.webp" alt="A curved Trex deck with a curved fascia board and black railing" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/gym-gallery-3-1200.webp" data-w="1200" data-h="900" data-dup="7" tabindex="-1"><img src="images/opt/gym-gallery-3-400.webp" alt="A raised deck with black railings looking out over a river" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01861-2048.webp" data-w="2048" data-h="1152" data-dup="12" tabindex="-1"><img src="images/opt/dsc01861-400.webp" alt="Darren marking a cut with a pencil" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03014-2048.webp" data-w="2048" data-h="1365" data-dup="17" tabindex="-1"><img src="images/opt/dsc03014-400.webp" alt="A table with a bottle and glasses, looking down a stepped deck to the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02989-2048.webp" data-w="2048" data-h="1152" data-dup="22" tabindex="-1"><img src="images/opt/dsc02989-400.webp" alt="Deck steps and a raised planter, with tree shadows across the boards" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-steps-wide-1200.webp" data-w="1200" data-h="1600" data-dup="27" tabindex="-1"><img src="images/opt/curved-trex-deck-steps-wide-400.webp" alt="A wide view of curved Trex deck steps" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03401-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03401-400.webp" alt="Lounge chairs and lanterns on a Trex Transcend Lineage deck in Carmel, flowers in front" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-9-2048.webp" data-w="2048" data-h="1536" data-dup="railing-9" tabindex="-1"><img src="images/opt/railing-9-400.webp" alt="Black-framed glass railing on a deck, looking out over a lake" width="400" height="300" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
+            <div class="sheet__col" data-dir="down">
+              <ul class="sheet__run">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-03-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-03-400.webp" alt="A built-in water feature spilling into a pool beside a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-28-1600.webp" data-w="1600" data-h="1200"><img src="images/opt/wa-28-400.webp" alt="A raised Trex Signature terrace with black railing and garden chairs" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-18-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/wa-18-400.webp" alt="A lounge chair on a round rug on a warm brown Trex Signature deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-12-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-12-400.webp" alt="A side table on a warm brown Trex Signature deck by a black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-21-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-21-400.webp" alt="A lounge chair and footstool on a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-19-1440.webp" data-w="1440" data-h="960"><img src="images/opt/wa-19-400.webp" alt="Lunch laid out on a long table on a grey Trex Transcend deck beside the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03405-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03405-400.webp" alt="The curved edge of a raised Trex Transcend Lineage deck in Carmel, with stone and planting below" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-5-1152.webp" data-w="1536" data-h="2048"><img src="images/opt/railing-5-400.webp" alt="Black railing along a brown deck beside the water, a pergola behind" width="400" height="533" loading="lazy" decoding="async"></button></li>
+              </ul>
+              <ul class="sheet__run" aria-hidden="true">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-03-1440.webp" data-w="1440" data-h="960" data-dup="3" tabindex="-1"><img src="images/opt/wa-03-400.webp" alt="A built-in water feature spilling into a pool beside a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-28-1600.webp" data-w="1600" data-h="1200" data-dup="8" tabindex="-1"><img src="images/opt/wa-28-400.webp" alt="A raised Trex Signature terrace with black railing and garden chairs" width="400" height="300" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-18-1200.webp" data-w="1200" data-h="1600" data-dup="13" tabindex="-1"><img src="images/opt/wa-18-400.webp" alt="A lounge chair on a round rug on a warm brown Trex Signature deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-12-1440.webp" data-w="1440" data-h="960" data-dup="18" tabindex="-1"><img src="images/opt/wa-12-400.webp" alt="A side table on a warm brown Trex Signature deck by a black railing" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-21-1440.webp" data-w="1440" data-h="960" data-dup="23" tabindex="-1"><img src="images/opt/wa-21-400.webp" alt="A lounge chair and footstool on a warm brown Trex Signature deck" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-19-1440.webp" data-w="1440" data-h="960" data-dup="28" tabindex="-1"><img src="images/opt/wa-19-400.webp" alt="Lunch laid out on a long table on a grey Trex Transcend deck beside the lawn" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03405-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03405-400.webp" alt="The curved edge of a raised Trex Transcend Lineage deck in Carmel, with stone and planting below" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/railing-5-1152.webp" data-w="1536" data-h="2048" data-dup="railing-5" tabindex="-1"><img src="images/opt/railing-5-400.webp" alt="Black railing along a brown deck beside the water, a pergola behind" width="400" height="533" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
+            <div class="sheet__col" data-dir="up">
+              <ul class="sheet__run">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01897-1152.webp" data-w="1153" data-h="2048"><img src="images/opt/dsc01897-400.webp" alt="Darren in a Trex cap cutting a board on a mitre saw" width="400" height="710" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02970-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02970-400.webp" alt="A garden room with its doors open, the deck running up to it beside a raised planter" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02938-2048.webp" data-w="2048" data-h="1153"><img src="images/opt/dsc02938-400.webp" alt="A fire table glowing in the evening outside a lit garden room" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-corner-detail-1200.webp" data-w="1200" data-h="1600"><img src="images/opt/curved-trex-deck-corner-detail-400.webp" alt="Close-up of the corner of a curved composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-01-1600.webp" data-w="1600" data-h="900"><img src="images/opt/wa-01-400.webp" alt="An aerial view of a house and its grey Trex Transcend deck" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03022-2048.webp" data-w="2048" data-h="1152"><img src="images/opt/dsc03022-400.webp" alt="The corner of a hot tub over grey deck boards in strong sun" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03381-2048.webp" data-w="2048" data-h="1368"><img src="images/opt/carmel-03381-400.webp" alt="Seating round a fire bowl on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-decking-1-1152.webp" data-w="1536" data-h="2048"><img src="images/opt/curved-decking-1-400.webp" alt="Black railing following the curved edge of a composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+              </ul>
+              <ul class="sheet__run" aria-hidden="true">
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc01897-1152.webp" data-w="1153" data-h="2048" data-dup="4" tabindex="-1"><img src="images/opt/dsc01897-400.webp" alt="Darren in a Trex cap cutting a board on a mitre saw" width="400" height="710" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02970-2048.webp" data-w="2048" data-h="1153" data-dup="9" tabindex="-1"><img src="images/opt/dsc02970-400.webp" alt="A garden room with its doors open, the deck running up to it beside a raised planter" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc02938-2048.webp" data-w="2048" data-h="1153" data-dup="14" tabindex="-1"><img src="images/opt/dsc02938-400.webp" alt="A fire table glowing in the evening outside a lit garden room" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-trex-deck-corner-detail-1200.webp" data-w="1200" data-h="1600" data-dup="19" tabindex="-1"><img src="images/opt/curved-trex-deck-corner-detail-400.webp" alt="Close-up of the corner of a curved composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/wa-01-1600.webp" data-w="1600" data-h="900" data-dup="24" tabindex="-1"><img src="images/opt/wa-01-400.webp" alt="An aerial view of a house and its grey Trex Transcend deck" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/dsc03022-2048.webp" data-w="2048" data-h="1152" data-dup="29" tabindex="-1"><img src="images/opt/dsc03022-400.webp" alt="The corner of a hot tub over grey deck boards in strong sun" width="400" height="225" loading="lazy" decoding="async"></button></li>
+                  <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/carmel-03381-2048.webp" data-w="2048" data-h="1368" data-dup="carmel" tabindex="-1"><img src="images/opt/carmel-03381-400.webp" alt="Seating round a fire bowl on a Trex Transcend Lineage deck in Carmel" width="400" height="267" loading="lazy" decoding="async"></button></li>
+                <li><button class="shot__open sheet__shot" type="button" data-full="images/opt/curved-decking-1-1152.webp" data-w="1536" data-h="2048" data-dup="curved-decking-1" tabindex="-1"><img src="images/opt/curved-decking-1-400.webp" alt="Black railing following the curved edge of a composite deck" width="400" height="533" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
           </div>
         </div>
         <ul class="work__cats">
@@ -560,7 +583,7 @@
       <div class="wrap">
         <div class="section-head section-head--light">
           <div>
-            <h2 class="heading heading--light" id="reel-heading">Filmed on the <em>job.</em></h2>
+            <h2 class="heading heading--light" id="reel-heading">Filmed on the job.</h2>
             <p class="reel__sub">Drone flights over finished decks, and footage from the build itself. Tap any film to watch it with sound.</p>
           </div>
           <a class="link link--light" href="see-us-in-action.html">See us in action</a>
@@ -664,6 +687,7 @@
           <a class="link link--light" href="contact.html">Let's Chat</a>
         </div>
         <a class="close__phone" href="tel:+447983531860">Or call 07983 531860</a>
+        <a class="close__phone close__area" href="buckinghamshire.html">In Buckinghamshire? Our team builds there too.</a>
       </div>
     </section>
 
@@ -699,6 +723,7 @@
           <li><a href="see-us-in-action.html">See us in action</a></li>
           <li><a href="railing-lighting.html">Railing &amp; Lighting</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="buckinghamshire.html">Buckinghamshire</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -718,6 +743,10 @@
     </div>
   </footer>
 
-  <script src="site.js?v=106" defer></script>
+  <script src="site.js?v=123" defer></script>
+  <div class="actionbar" role="group" aria-label="Get in touch">
+    <a class="button button--brass" href="contact.html">Let's Chat</a>
+    <a class="actionbar__wa" href="https://wa.me/447983531860?text=Hi%20Darren%2C%20I'm%20interested%20in%20a%20new%20deck%20and%20would%20love%20to%20have%20a%20chat%20about%20my%20garden." target="_blank" rel="noopener noreferrer">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+  </div>
 </body>
 </html>
