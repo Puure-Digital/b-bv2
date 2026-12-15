@@ -37,10 +37,9 @@ RewriteRule ^gallery/?$ /work [R=301,L]
 RewriteRule ^faqs/?$ /trex [R=301,L]
 RewriteRule ^blog/composite-vs-timber-decking/?$ /trex [R=301,L]
 RewriteRule ^blog/trex-decking-jjh-collaboration/?$ /work [R=301,L]
-RewriteRule ^blog/wheelchair-accessible-garden-room/?$ /work [R=301,L]
+RewriteRule ^blog/wheelchair-accessible-garden-room/?$ /wheelchair-accessible-garden-room-norfolk [R=301,L]
 RewriteRule ^blog/january-is-for-planning/?$ / [R=301,L]
 RewriteRule ^blog/winter-garden-upgrades/?$ / [R=301,L]
-RewriteRule ^blog/?$ / [R=301,L]
 
 # Any other address ending in a slash (but not a real folder) loses the slash
 RewriteCond %{REQUEST_FILENAME} !-d
